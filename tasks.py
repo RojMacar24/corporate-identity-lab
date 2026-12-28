@@ -3,6 +3,7 @@
     python tasks.py install          install Python dependencies
     python tasks.py test             run the test suite
     python tasks.py demo [--pace]    run the whole flow offline against the demo fixtures
+    python tasks.py demo --step      same, but waits for Enter before each step (for presenting live)
     python tasks.py record           record demo/demo.gif + screenshots with VHS (if installed)
     python tasks.py check            pre-publish checks: tests, secret scan, private files, file list
 """
@@ -11,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -36,12 +38,14 @@ def task_test(_args) -> int:
 
 # ---------------------------------------------------------------------------- demo
 
+# (title, module + args, show the audit log afterwards)
 DEMO_STEPS = [
-    ("Seed (dry-run): compare HRIS with Okta, show the drift to fix", ["src.seed_users", "--demo"]),
-    ("JML (dry-run): HR changes -> planned Okta changes, nothing applied", ["src.jml", "--demo"]),
-    ("JML (--apply) against the demo org, then the audit log", ["src.jml", "--demo", "--apply"]),
-    ("Access review: who has risky or stale access", ["src.access_review", "--demo"]),
-    ("Detections over the System Log", ["src.detections.runner", "--demo"]),
+    ("Seed (dry-run): compare HRIS with Okta, show the drift to fix", ["src.seed_users", "--demo"], False),
+    ("JML (dry-run): HR changes -> planned Okta changes, nothing applied", ["src.jml", "--demo"], False),
+    ("JML (--apply) against the demo org, then the audit log", ["src.jml", "--demo", "--apply"], True),
+    ("JML (--apply) again: a re-run changes nothing (idempotent)", ["src.jml", "--demo", "--apply"], False),
+    ("Access review: who has risky or stale access", ["src.access_review", "--demo"], False),
+    ("Detections over the System Log", ["src.detections.runner", "--demo"], False),
 ]
 
 
@@ -64,6 +68,18 @@ def audit_tail(limit: int = 8) -> str:
     return "\n".join(lines)
 
 
+def wait_for_enter(prompt: str) -> None:
+    """--step mode: the presenter decides when the next step runs."""
+    try:
+        input(prompt)
+    except EOFError:  # no keyboard attached (e.g. CI): just carry on
+        print()
+
+
+def clear_screen() -> None:
+    os.system("cls" if os.name == "nt" else "clear")
+
+
 def task_demo(args) -> int:
     """Reset the demo org, then run every step offline. Needs no credentials and no network."""
     sys.path.insert(0, str(ROOT))
@@ -72,12 +88,16 @@ def task_demo(args) -> int:
     reset_demo_state()
     (OUT / "audit.jsonl").unlink(missing_ok=True)
     total = len(DEMO_STEPS) + 1
-    for number, (title, module_args) in enumerate(DEMO_STEPS, start=1):
+    for number, (title, module_args, with_audit) in enumerate(DEMO_STEPS, start=1):
+        if args.step:
+            clear_screen()
         print(f"\n### Step {number}/{total}: {title}", flush=True)
         print(f"$ python -m {' '.join(module_args)}", flush=True)
+        if args.step:
+            wait_for_enter("(press Enter to run it) ")
         result = subprocess.run([sys.executable, "-m", *module_args], cwd=ROOT, capture_output=True, text=True)
         show(result.stdout + result.stderr, args.pace)
-        if "--apply" in module_args:
+        if with_audit:
             show(audit_tail(), args.pace)
         if result.returncode not in (0, 1):  # 1 = finished with per-user errors (reported above)
             print(f"[x] step failed with exit code {result.returncode}")
@@ -85,6 +105,10 @@ def task_demo(args) -> int:
         print(f"[{number}/{total} done]", flush=True)
         if args.pace:
             time.sleep(2.5)  # time for the recorder to take a screenshot
+        if args.step:
+            wait_for_enter("(press Enter for the next step) ")
+    if args.step:
+        clear_screen()
     print(f"\n### Step {total}/{total}: Incident write-up for the first alert (SIMULATED)")
     print("docs/example_incident_writeup.md  (blameless write-up of the MFA-reset alert above)")
     print("docs/ir_runbook.md               (each alert links to its section)")
@@ -111,7 +135,7 @@ Option B: record by hand
        Windows: ScreenToGif -> Recorder
   3. Run:  python tasks.py demo --pace
   4. Stop, trim the start and end, keep it under about 8 MB, save as demo/demo.gif.
-  5. Screenshots (Cmd+Shift+4 on macOS, Snipping Tool on Windows) at each "[n/6 done]" line,
+  5. Screenshots (Cmd+Shift+4 on macOS, Snipping Tool on Windows) at each "[n/7 done]" line,
      named as in docs/screenshots/README.md.
 """
 
@@ -273,6 +297,7 @@ def main() -> int:
     sub.add_parser("test", help="run pytest").set_defaults(func=task_test)
     demo = sub.add_parser("demo", help="run the full offline demo")
     demo.add_argument("--pace", action="store_true", help="print slowly, for screen recording")
+    demo.add_argument("--step", action="store_true", help="wait for Enter before each step (presenting live)")
     demo.set_defaults(func=task_demo)
     sub.add_parser("record", help="record the demo GIF with VHS").set_defaults(func=task_record)
     sub.add_parser("check", help="pre-publish checks").set_defaults(func=task_check)

@@ -57,11 +57,12 @@ python -m venv .venv
 source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
 python tasks.py install
 python tasks.py test
-python tasks.py demo               # add --pace for a slower, readable run
+python tasks.py demo               # --step: wait for Enter between steps; --pace: print slowly
 ```
 
 `tasks.py demo` resets the demo org and runs: seed dry-run → JML dry-run → JML apply + audit
-log → access review → detections → the simulated incident write-up. Reports land in `out/`.
+log → JML apply again (no changes: idempotent) → access review → detections → the simulated
+incident write-up. Reports land in `out/`.
 
 | Command | What it does |
 |---|---|
