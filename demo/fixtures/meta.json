@@ -1,0 +1,5 @@
+{
+  "as_of": "2026-12-15T12:00:00.000Z",
+  "description": "Synthetic Okta org for offline demo mode. All people, emails and IP addresses are fake (example.test, RFC 5737 ranges).",
+  "generated_by": "demo/build_fixtures.py"
+}

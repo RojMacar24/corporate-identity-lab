@@ -1,0 +1,954 @@
+[
+  {
+    "uuid": "b3175eed-c5c1-5474-96f1-5e09217f7067",
+    "published": "2026-12-12T09:15:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "INFO",
+    "actor": {
+      "id": "00u904630637adf583d9",
+      "type": "User",
+      "alternateId": "emery.stone@example.test",
+      "displayName": "Emery Stone"
+    },
+    "client": {
+      "ipAddress": "198.51.100.24",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "city": "Denver",
+        "state": "Colorado",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "SUCCESS",
+      "reason": null
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "257dc9a2-ac3e-5040-8750-6477996422c9",
+    "published": "2026-12-13T08:40:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "INFO",
+    "actor": {
+      "id": "00u9c9001d754d75035b",
+      "type": "User",
+      "alternateId": "blake.marsh@example.test",
+      "displayName": "Blake Marsh"
+    },
+    "client": {
+      "ipAddress": "198.51.100.24",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "city": "Denver",
+        "state": "Colorado",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "SUCCESS",
+      "reason": null
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "1c20951c-3753-52dc-a9da-bef99fef3d2d",
+    "published": "2026-12-15T09:00:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "INFO",
+    "actor": {
+      "id": "00u9e27d43725975ac8b",
+      "type": "User",
+      "alternateId": "kendall.frost@example.test",
+      "displayName": "Kendall Frost"
+    },
+    "client": {
+      "ipAddress": "198.51.100.24",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "city": "Denver",
+        "state": "Colorado",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "SUCCESS",
+      "reason": null
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "9a70fe6e-32e7-5f85-b0eb-f88bfb9ff754",
+    "published": "2026-12-12T11:00:00.000Z",
+    "eventType": "user.account.privilege.revoke",
+    "displayMessage": "User's admin privilege revoked",
+    "severity": "INFO",
+    "actor": {
+      "id": "00u9e27d43725975ac8b",
+      "type": "User",
+      "alternateId": "kendall.frost@example.test",
+      "displayName": "Kendall Frost"
+    },
+    "client": {
+      "ipAddress": "198.51.100.24",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "city": "Denver",
+        "state": "Colorado",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "SUCCESS",
+      "reason": null
+    },
+    "target": [
+      {
+        "id": "00ufd38e660c0875ee7a",
+        "type": "User",
+        "alternateId": "harper.vale@example.test",
+        "displayName": "Harper Vale"
+      }
+    ],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "f3be9dd3-ee38-578c-9fcc-5bbebe6c8f27",
+    "published": "2026-12-13T15:00:00.000Z",
+    "eventType": "user.mfa.factor.deactivate",
+    "displayMessage": "Reset factor for user",
+    "severity": "INFO",
+    "actor": {
+      "id": "00u36730e7122b054cdb",
+      "type": "User",
+      "alternateId": "logan.shore@example.test",
+      "displayName": "Logan Shore"
+    },
+    "client": {
+      "ipAddress": "198.51.100.24",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "city": "Denver",
+        "state": "Colorado",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "SUCCESS",
+      "reason": null
+    },
+    "target": [
+      {
+        "id": "00u36730e7122b054cdb",
+        "type": "User",
+        "alternateId": "logan.shore@example.test",
+        "displayName": "Logan Shore"
+      }
+    ],
+    "debugContext": {
+      "debugData": {
+        "factor": "OKTA_VERIFY_PUSH"
+      }
+    }
+  },
+  {
+    "uuid": "239ef89e-e867-566c-a983-278dfede0333",
+    "published": "2026-12-13T15:45:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "INFO",
+    "actor": {
+      "id": "00u36730e7122b054cdb",
+      "type": "User",
+      "alternateId": "logan.shore@example.test",
+      "displayName": "Logan Shore"
+    },
+    "client": {
+      "ipAddress": "198.51.100.24",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "city": "Denver",
+        "state": "Colorado",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "SUCCESS",
+      "reason": null
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "a448384b-5e32-5eff-9218-7bc952a43383",
+    "published": "2026-12-14T09:00:00.000Z",
+    "eventType": "user.mfa.factor.reset_all",
+    "displayMessage": "Reset all factors for user",
+    "severity": "INFO",
+    "actor": {
+      "id": "00uea3efc99aa76507da",
+      "type": "User",
+      "alternateId": "jordan.reyes@example.test",
+      "displayName": "Jordan Reyes"
+    },
+    "client": {
+      "ipAddress": "198.51.100.24",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "city": "Denver",
+        "state": "Colorado",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "SUCCESS",
+      "reason": null
+    },
+    "target": [
+      {
+        "id": "00uf6e74888a1415c6ea",
+        "type": "User",
+        "alternateId": "devon.park@example.test",
+        "displayName": "Devon Park"
+      }
+    ],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "757ff0b9-138f-55df-ace4-5bfbfab9b70e",
+    "published": "2026-12-14T09:12:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "INFO",
+    "actor": {
+      "id": "00uf6e74888a1415c6ea",
+      "type": "User",
+      "alternateId": "devon.park@example.test",
+      "displayName": "Devon Park"
+    },
+    "client": {
+      "ipAddress": "203.0.113.77",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/133.0",
+        "os": "Linux",
+        "browser": "FIREFOX"
+      },
+      "geographicalContext": {
+        "city": "Amsterdam",
+        "state": "North Holland",
+        "country": "Netherlands"
+      }
+    },
+    "outcome": {
+      "result": "SUCCESS",
+      "reason": null
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {
+        "behaviors": "{New Geo-Location=POSITIVE, New Device=POSITIVE, New IP=POSITIVE, New State=POSITIVE, New Country=POSITIVE, Velocity=POSITIVE}"
+      }
+    }
+  },
+  {
+    "uuid": "43e91474-5079-539e-8f61-c43bbb2d39df",
+    "published": "2026-12-14T10:00:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "WARN",
+    "actor": {
+      "id": "00uea3efc99aa76507da",
+      "type": "User",
+      "alternateId": "jordan.reyes@example.test",
+      "displayName": "Jordan Reyes"
+    },
+    "client": {
+      "ipAddress": "198.51.100.24",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "city": "Denver",
+        "state": "Colorado",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "FAILURE",
+      "reason": "INVALID_CREDENTIALS"
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "7d1eb81c-a103-5278-b923-46cc4218dfe9",
+    "published": "2026-12-14T10:01:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "WARN",
+    "actor": {
+      "id": "00uea3efc99aa76507da",
+      "type": "User",
+      "alternateId": "jordan.reyes@example.test",
+      "displayName": "Jordan Reyes"
+    },
+    "client": {
+      "ipAddress": "198.51.100.24",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "city": "Denver",
+        "state": "Colorado",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "FAILURE",
+      "reason": "INVALID_CREDENTIALS"
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "6922c6b9-355f-5404-9fcf-26953604c28a",
+    "published": "2026-12-14T10:02:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "WARN",
+    "actor": {
+      "id": "00uea3efc99aa76507da",
+      "type": "User",
+      "alternateId": "jordan.reyes@example.test",
+      "displayName": "Jordan Reyes"
+    },
+    "client": {
+      "ipAddress": "198.51.100.24",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "city": "Denver",
+        "state": "Colorado",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "FAILURE",
+      "reason": "INVALID_CREDENTIALS"
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "466aea2d-8a3a-5c15-a6b5-01c48c4c42b2",
+    "published": "2026-12-14T10:03:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "WARN",
+    "actor": {
+      "id": "00uea3efc99aa76507da",
+      "type": "User",
+      "alternateId": "jordan.reyes@example.test",
+      "displayName": "Jordan Reyes"
+    },
+    "client": {
+      "ipAddress": "198.51.100.24",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "city": "Denver",
+        "state": "Colorado",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "FAILURE",
+      "reason": "INVALID_CREDENTIALS"
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "663527c3-e391-588c-ae1f-da58ea5f21cc",
+    "published": "2026-12-14T10:04:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "WARN",
+    "actor": {
+      "id": "00uea3efc99aa76507da",
+      "type": "User",
+      "alternateId": "jordan.reyes@example.test",
+      "displayName": "Jordan Reyes"
+    },
+    "client": {
+      "ipAddress": "198.51.100.24",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "city": "Denver",
+        "state": "Colorado",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "FAILURE",
+      "reason": "INVALID_CREDENTIALS"
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "60240d1e-ec97-582e-9cd7-1ba198aec0da",
+    "published": "2026-12-14T10:20:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "INFO",
+    "actor": {
+      "id": "00uea3efc99aa76507da",
+      "type": "User",
+      "alternateId": "jordan.reyes@example.test",
+      "displayName": "Jordan Reyes"
+    },
+    "client": {
+      "ipAddress": "198.51.100.24",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "city": "Denver",
+        "state": "Colorado",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "SUCCESS",
+      "reason": null
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "216adbf8-7617-5d22-abc4-a93cb560aabd",
+    "published": "2026-12-14T16:30:00.000Z",
+    "eventType": "user.account.privilege.grant",
+    "displayMessage": "Grant user privilege",
+    "severity": "INFO",
+    "actor": {
+      "id": "00u9e27d43725975ac8b",
+      "type": "User",
+      "alternateId": "kendall.frost@example.test",
+      "displayName": "Kendall Frost"
+    },
+    "client": {
+      "ipAddress": "198.51.100.24",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "city": "Denver",
+        "state": "Colorado",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "SUCCESS",
+      "reason": null
+    },
+    "target": [
+      {
+        "id": "00u9c9001d754d75035b",
+        "type": "User",
+        "alternateId": "blake.marsh@example.test",
+        "displayName": "Blake Marsh"
+      }
+    ],
+    "debugContext": {
+      "debugData": {
+        "privilegeGranted": "Organization Administrator"
+      }
+    }
+  },
+  {
+    "uuid": "24d5a315-38ff-52f9-8f66-07fd7096b113",
+    "published": "2026-12-14T22:01:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "WARN",
+    "actor": {
+      "id": "00u0059c640ef255fbab",
+      "type": "User",
+      "alternateId": "casey.lund@example.test",
+      "displayName": "Casey Lund"
+    },
+    "client": {
+      "ipAddress": "203.0.113.50",
+      "userAgent": {
+        "rawUserAgent": "python-requests/2.32",
+        "os": "Unknown",
+        "browser": "UNKNOWN"
+      },
+      "geographicalContext": {
+        "city": "Frankfurt",
+        "state": "Hesse",
+        "country": "Germany"
+      }
+    },
+    "outcome": {
+      "result": "FAILURE",
+      "reason": "INVALID_CREDENTIALS"
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "811e6fb6-2502-5e31-8eb8-8a76823d9a71",
+    "published": "2026-12-14T22:02:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "WARN",
+    "actor": {
+      "id": "00u0059c640ef255fbab",
+      "type": "User",
+      "alternateId": "casey.lund@example.test",
+      "displayName": "Casey Lund"
+    },
+    "client": {
+      "ipAddress": "203.0.113.50",
+      "userAgent": {
+        "rawUserAgent": "python-requests/2.32",
+        "os": "Unknown",
+        "browser": "UNKNOWN"
+      },
+      "geographicalContext": {
+        "city": "Frankfurt",
+        "state": "Hesse",
+        "country": "Germany"
+      }
+    },
+    "outcome": {
+      "result": "FAILURE",
+      "reason": "INVALID_CREDENTIALS"
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "8f152cc0-60fc-5a57-b681-2f77428d84c5",
+    "published": "2026-12-14T22:03:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "WARN",
+    "actor": {
+      "id": "00u0059c640ef255fbab",
+      "type": "User",
+      "alternateId": "casey.lund@example.test",
+      "displayName": "Casey Lund"
+    },
+    "client": {
+      "ipAddress": "203.0.113.50",
+      "userAgent": {
+        "rawUserAgent": "python-requests/2.32",
+        "os": "Unknown",
+        "browser": "UNKNOWN"
+      },
+      "geographicalContext": {
+        "city": "Frankfurt",
+        "state": "Hesse",
+        "country": "Germany"
+      }
+    },
+    "outcome": {
+      "result": "FAILURE",
+      "reason": "INVALID_CREDENTIALS"
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "523ced1d-78bb-5464-9706-2dde4528e59c",
+    "published": "2026-12-14T22:04:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "WARN",
+    "actor": {
+      "id": "00u0059c640ef255fbab",
+      "type": "User",
+      "alternateId": "casey.lund@example.test",
+      "displayName": "Casey Lund"
+    },
+    "client": {
+      "ipAddress": "203.0.113.50",
+      "userAgent": {
+        "rawUserAgent": "python-requests/2.32",
+        "os": "Unknown",
+        "browser": "UNKNOWN"
+      },
+      "geographicalContext": {
+        "city": "Frankfurt",
+        "state": "Hesse",
+        "country": "Germany"
+      }
+    },
+    "outcome": {
+      "result": "FAILURE",
+      "reason": "INVALID_CREDENTIALS"
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "ee943bb7-1702-5b44-bb68-b231ac5aaf38",
+    "published": "2026-12-14T22:05:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "WARN",
+    "actor": {
+      "id": "00u0059c640ef255fbab",
+      "type": "User",
+      "alternateId": "casey.lund@example.test",
+      "displayName": "Casey Lund"
+    },
+    "client": {
+      "ipAddress": "203.0.113.50",
+      "userAgent": {
+        "rawUserAgent": "python-requests/2.32",
+        "os": "Unknown",
+        "browser": "UNKNOWN"
+      },
+      "geographicalContext": {
+        "city": "Frankfurt",
+        "state": "Hesse",
+        "country": "Germany"
+      }
+    },
+    "outcome": {
+      "result": "FAILURE",
+      "reason": "INVALID_CREDENTIALS"
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "717ebacd-b389-5bb8-aeba-638ecefcb43f",
+    "published": "2026-12-14T22:06:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "WARN",
+    "actor": {
+      "id": "00u0059c640ef255fbab",
+      "type": "User",
+      "alternateId": "casey.lund@example.test",
+      "displayName": "Casey Lund"
+    },
+    "client": {
+      "ipAddress": "203.0.113.50",
+      "userAgent": {
+        "rawUserAgent": "python-requests/2.32",
+        "os": "Unknown",
+        "browser": "UNKNOWN"
+      },
+      "geographicalContext": {
+        "city": "Frankfurt",
+        "state": "Hesse",
+        "country": "Germany"
+      }
+    },
+    "outcome": {
+      "result": "FAILURE",
+      "reason": "INVALID_CREDENTIALS"
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "9b72106d-db23-5ca3-997f-1707b53eb869",
+    "published": "2026-12-14T22:08:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "INFO",
+    "actor": {
+      "id": "00u0059c640ef255fbab",
+      "type": "User",
+      "alternateId": "casey.lund@example.test",
+      "displayName": "Casey Lund"
+    },
+    "client": {
+      "ipAddress": "203.0.113.50",
+      "userAgent": {
+        "rawUserAgent": "python-requests/2.32",
+        "os": "Unknown",
+        "browser": "UNKNOWN"
+      },
+      "geographicalContext": {
+        "city": "Frankfurt",
+        "state": "Hesse",
+        "country": "Germany"
+      }
+    },
+    "outcome": {
+      "result": "SUCCESS",
+      "reason": null
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "cae1e74e-711a-57b7-a989-c021f7f7e46f",
+    "published": "2026-12-15T07:58:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "WARN",
+    "actor": {
+      "id": "00u70f1bbd6021b5b4bb",
+      "type": "User",
+      "alternateId": "avery.quill@example.test",
+      "displayName": "Avery Quill"
+    },
+    "client": {
+      "ipAddress": "198.51.100.24",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "city": "Denver",
+        "state": "Colorado",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "FAILURE",
+      "reason": "INVALID_CREDENTIALS"
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "de7bb7c6-7c88-5089-bdb0-21eb921cd767",
+    "published": "2026-12-15T07:58:30.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "WARN",
+    "actor": {
+      "id": "00u70f1bbd6021b5b4bb",
+      "type": "User",
+      "alternateId": "avery.quill@example.test",
+      "displayName": "Avery Quill"
+    },
+    "client": {
+      "ipAddress": "198.51.100.24",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "city": "Denver",
+        "state": "Colorado",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "FAILURE",
+      "reason": "INVALID_CREDENTIALS"
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "e689dad8-dfef-5a71-b69d-b6ddb1222c8d",
+    "published": "2026-12-15T07:59:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "WARN",
+    "actor": {
+      "id": "00u70f1bbd6021b5b4bb",
+      "type": "User",
+      "alternateId": "avery.quill@example.test",
+      "displayName": "Avery Quill"
+    },
+    "client": {
+      "ipAddress": "198.51.100.24",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "city": "Denver",
+        "state": "Colorado",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "FAILURE",
+      "reason": "INVALID_CREDENTIALS"
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "89435ebf-a76d-5184-881d-7e04ae9fbf25",
+    "published": "2026-12-15T07:59:30.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "WARN",
+    "actor": {
+      "id": "00u70f1bbd6021b5b4bb",
+      "type": "User",
+      "alternateId": "avery.quill@example.test",
+      "displayName": "Avery Quill"
+    },
+    "client": {
+      "ipAddress": "198.51.100.24",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "city": "Denver",
+        "state": "Colorado",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "FAILURE",
+      "reason": "INVALID_CREDENTIALS"
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  },
+  {
+    "uuid": "5a8d2a0c-b9d0-592b-b3ca-01bf0c57f209",
+    "published": "2026-12-15T08:03:00.000Z",
+    "eventType": "user.session.start",
+    "displayMessage": "User login to Okta",
+    "severity": "INFO",
+    "actor": {
+      "id": "00u70f1bbd6021b5b4bb",
+      "type": "User",
+      "alternateId": "avery.quill@example.test",
+      "displayName": "Avery Quill"
+    },
+    "client": {
+      "ipAddress": "198.51.100.24",
+      "userAgent": {
+        "rawUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0",
+        "os": "Windows 10",
+        "browser": "CHROME"
+      },
+      "geographicalContext": {
+        "city": "Denver",
+        "state": "Colorado",
+        "country": "United States"
+      }
+    },
+    "outcome": {
+      "result": "SUCCESS",
+      "reason": null
+    },
+    "target": [],
+    "debugContext": {
+      "debugData": {}
+    }
+  }
+]

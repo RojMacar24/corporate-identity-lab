@@ -1,0 +1,45 @@
+# RBAC model: which Okta groups a person gets, derived only from HRIS attributes.
+#
+# Least privilege: everyone gets the baseline group, plus their department's group,
+# plus extras only for specific job titles. Nothing is granted by hand here.
+#
+# JML only adds/removes groups listed in this file ("managed groups"). A group someone
+# was given manually (an exception approved outside this model) is never touched by
+# a mover change, so the automation can't silently undo a human decision. Leavers are
+# the exception: they lose every non-built-in group.
+
+version: 1
+
+baseline_groups:
+  - All-Staff
+
+departments:
+  Engineering: [Engineering]
+  Sales: [Sales]
+  Finance: [Finance]
+  People: [People]
+  IT: [IT]
+
+# Exact job title -> extra groups (on top of baseline + department).
+title_groups:
+  Engineering Manager: [Engineering-Managers]
+  Finance Manager: [Finance-Approvers]
+
+group_descriptions:
+  All-Staff: Baseline access for every employee (lab)
+  Engineering: Engineering department (lab)
+  Sales: Sales department (lab)
+  Finance: Finance department (lab)
+  People: People / HR department (lab)
+  IT: IT department (lab)
+  Engineering-Managers: Engineering people managers (lab)
+  Finance-Approvers: Can approve spend in finance apps (lab)
+
+# Leaver checklist for things this lab does NOT control through Okta.
+# JML flags these in the audit log for a human to complete.
+outside_okta:
+  - Collect laptop and hardware (IT asset system)
+  - Review shared mailboxes, mail forwarding rules and delegated access
+  - Transfer ownership of files, repos and shared drives
+  - Disable local or non-SSO accounts the user had (apps not connected to Okta)
+  - Confirm final status with the People team (HRIS is the source of truth)

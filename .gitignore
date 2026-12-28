@@ -1,0 +1,33 @@
+# --- Private: never commit -------------------------------------------------
+# Build instructions for this lab (mentions interview prep).
+CLAUDE_CODE_PROMPT.md
+# Real credentials live only in .env. Commit .env.example instead.
+.env
+.env.*
+!.env.example
+# Personal notes and the OAuth service app private key live here.
+private/
+# Belt and braces: never commit key material, wherever it ends up.
+*.pem
+*.key
+*.jwk.json
+
+# --- Generated output -------------------------------------------------------
+# Audit logs, reports, alerts and demo state are regenerated on every run.
+out/
+
+# --- Python -----------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# --- Editors / OS -----------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

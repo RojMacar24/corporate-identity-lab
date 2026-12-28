@@ -1,0 +1,82 @@
+[
+  {
+    "id": "00gcc702c4b836a5f99a",
+    "type": "BUILT_IN",
+    "profile": {
+      "name": "Everyone",
+      "description": "All users in your organization"
+    }
+  },
+  {
+    "id": "00gaf3002ffbde8514c8",
+    "type": "OKTA_GROUP",
+    "profile": {
+      "name": "All-Staff",
+      "description": "Baseline access for every employee (lab)"
+    }
+  },
+  {
+    "id": "00g32e7dbd485185b4ea",
+    "type": "OKTA_GROUP",
+    "profile": {
+      "name": "Engineering",
+      "description": "Engineering department (lab)"
+    }
+  },
+  {
+    "id": "00g20f6875e097955d9b",
+    "type": "OKTA_GROUP",
+    "profile": {
+      "name": "Sales",
+      "description": "Sales department (lab)"
+    }
+  },
+  {
+    "id": "00ge44f6eb48c145a7f9",
+    "type": "OKTA_GROUP",
+    "profile": {
+      "name": "Finance",
+      "description": "Finance department (lab)"
+    }
+  },
+  {
+    "id": "00g3c9fe99234e2593fb",
+    "type": "OKTA_GROUP",
+    "profile": {
+      "name": "People",
+      "description": "People / HR department (lab)"
+    }
+  },
+  {
+    "id": "00g7ca7a257ea8f5d8c9",
+    "type": "OKTA_GROUP",
+    "profile": {
+      "name": "IT",
+      "description": "IT department (lab)"
+    }
+  },
+  {
+    "id": "00gc1f9f2afcda159099",
+    "type": "OKTA_GROUP",
+    "profile": {
+      "name": "Engineering-Managers",
+      "description": "Engineering people managers (lab)"
+    }
+  },
+  {
+    "id": "00g05c8666592b5501a8",
+    "type": "OKTA_GROUP",
+    "profile": {
+      "name": "Finance-Approvers",
+      "description": "Can approve spend in finance apps (lab)"
+    }
+  },
+  {
+    "id": "00g6020d030731c5faf8",
+    "type": "OKTA_GROUP",
+    "profile": {
+      "name": "Project-Atlas",
+      "description": "Manually managed project group (lab)"
+    }
+  }
+]

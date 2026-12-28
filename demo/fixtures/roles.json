@@ -1,0 +1,32 @@
+{
+  "00u9e27d43725975ac8b": [
+    {
+      "id": "ra18c6c5767b0ec5b689",
+      "type": "SUPER_ADMIN",
+      "label": "Super Administrator",
+      "status": "ACTIVE",
+      "assignmentType": "USER",
+      "created": "2026-01-05T10:00:00.000Z"
+    }
+  ],
+  "00uea3efc99aa76507da": [
+    {
+      "id": "ra1f1f5c6f726355b009",
+      "type": "HELP_DESK_ADMIN",
+      "label": "Help Desk Administrator",
+      "status": "ACTIVE",
+      "assignmentType": "USER",
+      "created": "2026-02-01T10:00:00.000Z"
+    }
+  ],
+  "00u9c9001d754d75035b": [
+    {
+      "id": "ra19e135dd33eef5d109",
+      "type": "ORG_ADMIN",
+      "label": "Organization Administrator",
+      "status": "ACTIVE",
+      "assignmentType": "USER",
+      "created": "2026-12-14T16:30:00.000Z"
+    }
+  ]
+}

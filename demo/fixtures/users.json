@@ -1,0 +1,189 @@
+[
+  {
+    "id": "00u70f1bbd6021b5b4bb",
+    "status": "ACTIVE",
+    "created": "2026-01-05T09:00:00.000Z",
+    "activated": "2026-01-05T09:05:00.000Z",
+    "statusChanged": "2026-01-05T09:05:00.000Z",
+    "lastLogin": "2026-12-15T08:03:00.000Z",
+    "profile": {
+      "firstName": "Avery",
+      "lastName": "Quill",
+      "email": "avery.quill@example.test",
+      "login": "avery.quill@example.test",
+      "department": "Engineering",
+      "title": "Software Engineer",
+      "employeeNumber": "E1001"
+    }
+  },
+  {
+    "id": "00u9c9001d754d75035b",
+    "status": "ACTIVE",
+    "created": "2026-01-05T09:00:00.000Z",
+    "activated": "2026-01-05T09:05:00.000Z",
+    "statusChanged": "2026-01-05T09:05:00.000Z",
+    "lastLogin": "2026-12-13T08:40:00.000Z",
+    "profile": {
+      "firstName": "Blake",
+      "lastName": "Marsh",
+      "email": "blake.marsh@example.test",
+      "login": "blake.marsh@example.test",
+      "department": "Engineering",
+      "title": "Engineering Manager",
+      "employeeNumber": "E1002"
+    }
+  },
+  {
+    "id": "00u0059c640ef255fbab",
+    "status": "ACTIVE",
+    "created": "2026-01-05T09:00:00.000Z",
+    "activated": "2026-01-05T09:05:00.000Z",
+    "statusChanged": "2026-01-05T09:05:00.000Z",
+    "lastLogin": "2026-12-14T22:08:00.000Z",
+    "profile": {
+      "firstName": "Casey",
+      "lastName": "Lund",
+      "email": "casey.lund@example.test",
+      "login": "casey.lund@example.test",
+      "department": "Sales",
+      "title": "Account Executive",
+      "employeeNumber": "E1003"
+    }
+  },
+  {
+    "id": "00uf6e74888a1415c6ea",
+    "status": "ACTIVE",
+    "created": "2026-01-05T09:00:00.000Z",
+    "activated": "2026-01-05T09:05:00.000Z",
+    "statusChanged": "2026-01-05T09:05:00.000Z",
+    "lastLogin": "2026-12-14T09:12:00.000Z",
+    "profile": {
+      "firstName": "Devon",
+      "lastName": "Park",
+      "email": "devon.park@example.test",
+      "login": "devon.park@example.test",
+      "department": "Sales",
+      "title": "Sales Manager",
+      "employeeNumber": "E1004"
+    }
+  },
+  {
+    "id": "00u904630637adf583d9",
+    "status": "ACTIVE",
+    "created": "2026-01-05T09:00:00.000Z",
+    "activated": "2026-01-05T09:05:00.000Z",
+    "statusChanged": "2026-01-05T09:05:00.000Z",
+    "lastLogin": "2026-12-12T09:15:00.000Z",
+    "profile": {
+      "firstName": "Emery",
+      "lastName": "Stone",
+      "email": "emery.stone@example.test",
+      "login": "emery.stone@example.test",
+      "department": "Finance",
+      "title": "Financial Analyst",
+      "employeeNumber": "E1005"
+    }
+  },
+  {
+    "id": "00ub2685db2f8fc55f1b",
+    "status": "ACTIVE",
+    "created": "2026-01-05T09:00:00.000Z",
+    "activated": "2026-01-05T09:05:00.000Z",
+    "statusChanged": "2026-01-05T09:05:00.000Z",
+    "lastLogin": "2026-10-16T10:00:00.000Z",
+    "profile": {
+      "firstName": "Finley",
+      "lastName": "Hart",
+      "email": "finley.hart@example.test",
+      "login": "finley.hart@example.test",
+      "department": "Finance",
+      "title": "Finance Manager",
+      "employeeNumber": "E1006"
+    }
+  },
+  {
+    "id": "00ufd38e660c0875ee7a",
+    "status": "ACTIVE",
+    "created": "2026-01-05T09:00:00.000Z",
+    "activated": "2026-01-05T09:05:00.000Z",
+    "statusChanged": "2026-01-05T09:05:00.000Z",
+    "lastLogin": "2026-12-10T14:20:00.000Z",
+    "profile": {
+      "firstName": "Harper",
+      "lastName": "Vale",
+      "email": "harper.vale@example.test",
+      "login": "harper.vale@example.test",
+      "department": "People",
+      "title": "People Partner",
+      "employeeNumber": "E1007"
+    }
+  },
+  {
+    "id": "00uea3efc99aa76507da",
+    "status": "ACTIVE",
+    "created": "2026-01-05T09:00:00.000Z",
+    "activated": "2026-01-05T09:05:00.000Z",
+    "statusChanged": "2026-01-05T09:05:00.000Z",
+    "lastLogin": "2026-12-14T10:20:00.000Z",
+    "profile": {
+      "firstName": "Jordan",
+      "lastName": "Reyes",
+      "email": "jordan.reyes@example.test",
+      "login": "jordan.reyes@example.test",
+      "department": "IT",
+      "title": "IT Engineer",
+      "employeeNumber": "E1008"
+    }
+  },
+  {
+    "id": "00u9e27d43725975ac8b",
+    "status": "ACTIVE",
+    "created": "2026-01-05T09:00:00.000Z",
+    "activated": "2026-01-05T09:05:00.000Z",
+    "statusChanged": "2026-01-05T09:05:00.000Z",
+    "lastLogin": "2026-12-15T09:00:00.000Z",
+    "profile": {
+      "firstName": "Kendall",
+      "lastName": "Frost",
+      "email": "kendall.frost@example.test",
+      "login": "kendall.frost@example.test",
+      "department": "IT",
+      "title": "IT Administrator",
+      "employeeNumber": "E1009"
+    }
+  },
+  {
+    "id": "00u36730e7122b054cdb",
+    "status": "ACTIVE",
+    "created": "2026-01-05T09:00:00.000Z",
+    "activated": "2026-01-05T09:05:00.000Z",
+    "statusChanged": "2026-01-05T09:05:00.000Z",
+    "lastLogin": "2026-12-13T15:45:00.000Z",
+    "profile": {
+      "firstName": "Logan",
+      "lastName": "Shore",
+      "email": "logan.shore@example.test",
+      "login": "logan.shore@example.test",
+      "department": "Engineering",
+      "title": "Software Engineer",
+      "employeeNumber": "E1010"
+    }
+  },
+  {
+    "id": "00udac7822a5863586fa",
+    "status": "SUSPENDED",
+    "created": "2026-01-05T09:00:00.000Z",
+    "activated": "2026-01-05T09:05:00.000Z",
+    "statusChanged": "2026-11-01T09:00:00.000Z",
+    "lastLogin": "2026-10-31T17:30:00.000Z",
+    "profile": {
+      "firstName": "Sam",
+      "lastName": "Rowe",
+      "email": "sam.rowe@example.test",
+      "login": "sam.rowe@example.test",
+      "department": "Sales",
+      "title": "Account Executive",
+      "employeeNumber": "E0990"
+    }
+  }
+]

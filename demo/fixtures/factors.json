@@ -1,0 +1,99 @@
+{
+  "00u70f1bbd6021b5b4bb": [
+    {
+      "id": "opf728bde7df04b5c659",
+      "factorType": "push",
+      "provider": "OKTA",
+      "status": "ACTIVE",
+      "created": "2026-01-05T09:10:00.000Z"
+    },
+    {
+      "id": "fwf1b45e3e2d2855e0b8",
+      "factorType": "webauthn",
+      "provider": "FIDO",
+      "status": "ACTIVE",
+      "created": "2026-01-05T09:10:00.000Z"
+    }
+  ],
+  "00u9c9001d754d75035b": [
+    {
+      "id": "opf163bfdf661a35e30b",
+      "factorType": "push",
+      "provider": "OKTA",
+      "status": "ACTIVE",
+      "created": "2026-01-05T09:10:00.000Z"
+    }
+  ],
+  "00u0059c640ef255fbab": [
+    {
+      "id": "opfc28aba8a883b5364b",
+      "factorType": "push",
+      "provider": "OKTA",
+      "status": "ACTIVE",
+      "created": "2026-01-05T09:10:00.000Z"
+    }
+  ],
+  "00uf6e74888a1415c6ea": [],
+  "00u904630637adf583d9": [
+    {
+      "id": "opf1bce8425df8055f7b",
+      "factorType": "push",
+      "provider": "OKTA",
+      "status": "ACTIVE",
+      "created": "2026-01-05T09:10:00.000Z"
+    }
+  ],
+  "00ub2685db2f8fc55f1b": [
+    {
+      "id": "fwf99f488c424e55095a",
+      "factorType": "sms",
+      "provider": "OKTA",
+      "status": "ACTIVE",
+      "created": "2026-01-05T09:10:00.000Z"
+    }
+  ],
+  "00ufd38e660c0875ee7a": [
+    {
+      "id": "opf6093f50f957350788",
+      "factorType": "push",
+      "provider": "OKTA",
+      "status": "ACTIVE",
+      "created": "2026-01-05T09:10:00.000Z"
+    }
+  ],
+  "00uea3efc99aa76507da": [
+    {
+      "id": "fwf9011ce1bf4c75e93b",
+      "factorType": "webauthn",
+      "provider": "FIDO",
+      "status": "ACTIVE",
+      "created": "2026-01-05T09:10:00.000Z"
+    }
+  ],
+  "00u9e27d43725975ac8b": [
+    {
+      "id": "fwfaad78fc3997656e7a",
+      "factorType": "webauthn",
+      "provider": "FIDO",
+      "status": "ACTIVE",
+      "created": "2026-01-05T09:10:00.000Z"
+    },
+    {
+      "id": "opff4ee7c978d9953838",
+      "factorType": "push",
+      "provider": "OKTA",
+      "status": "ACTIVE",
+      "created": "2026-01-05T09:10:00.000Z"
+    }
+  ],
+  "00u36730e7122b054cdb": [],
+  "00udac7822a5863586fa": [
+    {
+      "id": "opfdfce9cbf147553cfb",
+      "factorType": "push",
+      "provider": "OKTA",
+      "status": "ACTIVE",
+      "created": "2026-01-05T09:10:00.000Z"
+    }
+  ]
+}

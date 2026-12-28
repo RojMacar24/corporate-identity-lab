@@ -1,0 +1,12 @@
+employee_id,first_name,last_name,email,department,title,status
+E1001,Avery,Quill,avery.quill@example.test,Engineering,Software Engineer,active
+E1002,Blake,Marsh,blake.marsh@example.test,Engineering,Engineering Manager,active
+E1003,Casey,Lund,casey.lund@example.test,Finance,Financial Analyst,active
+E1004,Devon,Park,devon.park@example.test,Sales,Sales Manager,active
+E1005,Emery,Stone,emery.stone@example.test,Finance,Financial Analyst,terminated
+E1006,Finley,Hart,finley.hart@example.test,Finance,Finance Manager,active
+E1008,Jordan,Reyes,jordan.reyes@example.test,IT,IT Engineer,active
+E1009,Kendall,Frost,kendall.frost@example.test,IT,IT Administrator,active
+E1010,Logan,Shore,logan.shore@example.test,Engineering,Engineering Manager,active
+E1011,Morgan,Pike,morgan.pike@example.test,Engineering,Software Engineer,active
+E1012,Quinn,Ash,quinn.ash@example.test,Finance,Financial Analyst,active

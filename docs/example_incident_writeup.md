@@ -1,0 +1,96 @@
+# Incident write-up: help desk MFA reset followed by foreign sign-in
+
+> ⚠️ **SIMULATED incident from the lab.** Nothing here happened to a real person or company.
+> The people, emails (`@example.test`) and IP addresses (RFC 5737 documentation ranges) are
+> fake. The events come from the lab's demo fixtures (`demo/fixtures/system_log.json`).
+> Response times after the alert are made up for the exercise, not measured.
+
+> **Blameless:** this review is about how our systems and processes allowed the incident,
+> not about who made a mistake.
+
+| Field | Value |
+|---|---|
+| Incident ID | LAB-SIM-001 |
+| Status | Resolved (simulated) |
+| Severity | High: MFA was removed and a new-device sign-in followed from a new country |
+| Detected by | Rule `okta-mfa-reset-then-access` (alert `4289578d69492269`) |
+| Incident lead | Lab owner |
+
+## Summary
+
+On 2026-12-14 a help desk administrator reset all MFA factors for Devon Park (Sales Manager)
+after a support request. Twelve minutes later Devon's account signed in from an IP in
+Amsterdam, with Okta flagging a new device, new IP and new country. The detection fired on
+the reset-then-sign-in pattern. In the exercise, the account was suspended, its sessions and
+tokens were revoked, and access was restored after Devon's identity was confirmed. The
+weakness was that the help desk verified the caller with information an attacker could
+find or guess.
+
+## Impact
+
+- Accounts affected: `devon.park@example.test`
+- Apps accessed in the suspicious session: none found in the exercise data (the lab has no apps assigned)
+- Data accessed: unknown in a real case; you would check every downstream app the user can reach
+- Business impact: Devon locked out until identity was confirmed
+
+## Timeline (UTC)
+
+| Time | Event | Source |
+|---|---|---|
+| 2026-12-14 09:00 | `jordan.reyes@example.test` (help desk) resets all of Devon's factors | System Log `user.mfa.factor.reset_all` |
+| 2026-12-14 09:12 | Devon's account signs in from 203.0.113.77 (Amsterdam), new device, new country, velocity | System Log `user.session.start` |
+| 2026-12-14 09:12 | Detection fires: MFA reset followed by sign-in (high) | `out/alerts.json` |
+| (simulated) +10 min | Analyst triage: Devon is normally in Denver on Windows/Chrome; this is Linux/Firefox abroad | Runbook §1 |
+| (simulated) +15 min | Devon reached on the phone number from HR records: did **not** request a reset and is in the office | Runbook §1 |
+| (simulated) +20 min | Account suspended, sessions and OAuth tokens cleared, factors reset again | Runbook §3 |
+| (simulated) +1 h | Scoping: no other accounts seen from 203.0.113.77 in the System Log | Runbook §4 |
+| (simulated) next day | Identity confirmed in person, password reset, phishing-resistant factor enrolled, access restored | Runbook §6 |
+
+## Detection
+
+- The rule fired on the first suspicious sign-in, so the attacker's window was small.
+- The alert carried the reset actor, the sign-in location and Okta's risk signals, and linked
+  to the runbook section. That was enough for triage without opening the console.
+- Missed signal: the access review would also have shown Devon with **no MFA factor**, but
+  that report runs on a schedule, not in real time.
+
+## Response
+
+Followed [ir_runbook.md](ir_runbook.md): evidence exported first (System Log for the user and
+for the IP), then containment in runbook order (suspend → clear sessions and tokens → reset
+factors), then scoping by IP, then recovery after an identity check.
+
+## Root cause and contributing factors
+
+- **Root cause:** the help desk reset MFA after identity checks that relied on information
+  the caller gave (name, title, manager's name), all of which can be found online.
+- **Contributing factors:**
+  - no call-back to a number from HR records before an MFA reset
+  - Devon had no phishing-resistant factor that could be required for recovery
+  - a reset for a manager-level user didn't need a second approval
+
+## What went well
+
+- The detection fired within the same minute as the suspicious sign-in.
+- The runbook order (lock, end sessions, then reset) meant the attacker couldn't keep a session alive.
+- The JML audit log and the access review gave a clean "before" picture of Devon's access.
+
+## What could be improved
+
+- Help desk verification for MFA resets.
+- Real-time follow-up: after any MFA reset, the next sign-in could require a stronger check.
+
+## Action items (simulated)
+
+| Action | Owner | Status |
+|---|---|---|
+| Require a call-back to the HR-listed number before any MFA reset | Help desk | open |
+| Raise Rule 1 to critical when the follow-up sign-in has `New Country=POSITIVE` | Security engineering | open |
+| Enroll managers in a phishing-resistant factor (FIDO2/WebAuthn) | IT | open |
+| Add a unit test for "reset by help desk + new-country sign-in" severity | Security engineering | open |
+
+## Evidence
+
+- Demo events: `demo/fixtures/system_log.json` (generated by `demo/build_fixtures.py`)
+- Alert: `out/alerts.json` after `python -m src.detections.runner --demo`
+- Access review: `out/access_review.md` after `python -m src.access_review --demo`
