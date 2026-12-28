@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="550" height="390" viewBox="0 0 550 390">
+<rect width="550" height="390" rx="10" fill="#1e1e2e"/>
+<rect width="550" height="34" rx="10" fill="#313244"/>
+<rect y="24" width="550" height="10" fill="#313244"/>
+<circle cx="20" cy="17.0" r="6" fill="#f38ba8"/>
+<circle cx="40" cy="17.0" r="6" fill="#f9e2af"/>
+<circle cx="60" cy="17.0" r="6" fill="#a6e3a1"/>
+<text x="275.0" y="22.0" fill="#7f849c" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="13" text-anchor="middle">Tests: including attacks that must NOT alert</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve">
+<text x="18" y="67" fill="#a6e3a1" textLength="151.7" lengthAdjust="spacingAndGlyphs">$ python -m pytest</text>
+<text x="18" y="87" fill="#a6e3a1" textLength="160.2" lengthAdjust="spacingAndGlyphs">130 passed in 1.71s</text>
+<text x="18" y="127" fill="#a6e3a1" textLength="514.2" lengthAdjust="spacingAndGlyphs">$ python -m pytest tests/test_detections.py -k near_misses -v</text>
+<text x="18" y="147" fill="#a6e3a1" textLength="320.3" lengthAdjust="spacingAndGlyphs">test_r1_near_misses[31-min-gap] PASSED</text>
+<text x="18" y="167" fill="#a6e3a1" textLength="320.3" lengthAdjust="spacingAndGlyphs">test_r1_near_misses[other-user] PASSED</text>
+<text x="18" y="187" fill="#a6e3a1" textLength="354.1" lengthAdjust="spacingAndGlyphs">test_r1_near_misses[failed-sign-in] PASSED</text>
+<text x="18" y="207" fill="#a6e3a1" textLength="354.1" lengthAdjust="spacingAndGlyphs">test_r1_near_misses[sign-in-before] PASSED</text>
+<text x="18" y="227" fill="#a6e3a1" textLength="337.2" lengthAdjust="spacingAndGlyphs">test_r1_near_misses[reset-failed] PASSED</text>
+<text x="18" y="247" fill="#a6e3a1" textLength="286.6" lengthAdjust="spacingAndGlyphs">test_r2_near_misses[revoke] PASSED</text>
+<text x="18" y="267" fill="#a6e3a1" textLength="337.2" lengthAdjust="spacingAndGlyphs">test_r2_near_misses[failed-grant] PASSED</text>
+<text x="18" y="287" fill="#a6e3a1" textLength="286.6" lengthAdjust="spacingAndGlyphs">test_r3_near_misses[only-4] PASSED</text>
+<text x="18" y="307" fill="#a6e3a1" textLength="370.9" lengthAdjust="spacingAndGlyphs">test_r3_near_misses[success-too-late] PASSED</text>
+<text x="18" y="327" fill="#a6e3a1" textLength="404.6" lengthAdjust="spacingAndGlyphs">test_r3_near_misses[success-resets-count] PASSED</text>
+<text x="18" y="347" fill="#a6e3a1" textLength="362.5" lengthAdjust="spacingAndGlyphs">test_r3_near_misses[different-users] PASSED</text>
+<text x="18" y="367" fill="#a6e3a1" textLength="320.3" lengthAdjust="spacingAndGlyphs">test_r3_near_misses[no-success] PASSED</text>
+</g>
+</svg>

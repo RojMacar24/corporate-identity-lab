@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="794" height="710" viewBox="0 0 794 710">
+<rect width="794" height="710" rx="10" fill="#1e1e2e"/>
+<rect width="794" height="34" rx="10" fill="#313244"/>
+<rect y="24" width="794" height="10" fill="#313244"/>
+<circle cx="20" cy="17.0" r="6" fill="#f38ba8"/>
+<circle cx="40" cy="17.0" r="6" fill="#f9e2af"/>
+<circle cx="60" cy="17.0" r="6" fill="#a6e3a1"/>
+<text x="397.0" y="22.0" fill="#7f849c" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="13" text-anchor="middle">JML dry-run: HR changes become a plan, nothing is changed</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve">
+<text x="18" y="67" fill="#a6e3a1" textLength="219.2" lengthAdjust="spacingAndGlyphs">$ python -m src.jml --demo</text>
+<text x="18" y="87" fill="#7f849c" textLength="607.0" lengthAdjust="spacingAndGlyphs">========================================================================</text>
+<text x="18" y="107" fill="#cdd6f4" textLength="691.3" lengthAdjust="spacingAndGlyphs">JML  hris.csv -&gt; hris_next.csv  -&gt;  demo fixtures (offline, no network)  [DRY-RUN]</text>
+<text x="18" y="127" fill="#7f849c" textLength="607.0" lengthAdjust="spacingAndGlyphs">========================================================================</text>
+<text x="18" y="147" fill="#cdd6f4" textLength="345.6" lengthAdjust="spacingAndGlyphs">HRIS diff: 2 joiners, 2 movers, 2 leavers</text>
+<text x="18" y="187" fill="#89b4fa" textLength="590.1" lengthAdjust="spacingAndGlyphs">-- JOINER  morgan.pike@example.test  (Engineering / Software Engineer)</text>
+<text x="18" y="207" fill="#f9e2af" textLength="758.7" lengthAdjust="spacingAndGlyphs">  [plan] create_user        status=STAGED  department=Engineering  title=Software Engineer</text>
+<text x="18" y="227" fill="#f9e2af" textLength="362.5" lengthAdjust="spacingAndGlyphs">  [plan] add_to_group       group=All-Staff</text>
+<text x="18" y="247" fill="#f9e2af" textLength="379.3" lengthAdjust="spacingAndGlyphs">  [plan] add_to_group       group=Engineering</text>
+<text x="18" y="267" fill="#7f849c" textLength="25.3" lengthAdjust="spacingAndGlyphs">...</text>
+<text x="18" y="287" fill="#89b4fa" textLength="741.8" lengthAdjust="spacingAndGlyphs">-- MOVER   casey.lund@example.test  Sales/Account Executive -&gt; Finance/Financial Analyst</text>
+<text x="18" y="307" fill="#f9e2af" textLength="598.5" lengthAdjust="spacingAndGlyphs">  [plan] update_profile     department=Finance  title=Financial Analyst</text>
+<text x="18" y="327" fill="#f9e2af" textLength="345.6" lengthAdjust="spacingAndGlyphs">  [plan] add_to_group       group=Finance</text>
+<text x="18" y="347" fill="#f9e2af" textLength="328.8" lengthAdjust="spacingAndGlyphs">  [plan] remove_from_group  group=Sales</text>
+<text x="18" y="367" fill="#fab387" textLength="691.3" lengthAdjust="spacingAndGlyphs">  [review] keeps groups outside the role map: Project-Atlas (confirm with manager)</text>
+<text x="18" y="387" fill="#7f849c" textLength="25.3" lengthAdjust="spacingAndGlyphs">...</text>
+<text x="18" y="407" fill="#89b4fa" textLength="480.5" lengthAdjust="spacingAndGlyphs">-- LEAVER  emery.stone@example.test  (terminated in HRIS)</text>
+<text x="18" y="427" fill="#f9e2af" textLength="236.0" lengthAdjust="spacingAndGlyphs">  [plan] suspend_user       </text>
+<text x="18" y="447" fill="#f9e2af" textLength="379.3" lengthAdjust="spacingAndGlyphs">  [plan] clear_sessions     oauth_tokens=True</text>
+<text x="18" y="467" fill="#89b4fa" textLength="370.9" lengthAdjust="spacingAndGlyphs">  [info] previous groups: All-Staff, Finance</text>
+<text x="18" y="487" fill="#f9e2af" textLength="362.5" lengthAdjust="spacingAndGlyphs">  [plan] remove_from_group  group=All-Staff</text>
+<text x="18" y="507" fill="#f9e2af" textLength="345.6" lengthAdjust="spacingAndGlyphs">  [plan] remove_from_group  group=Finance</text>
+<text x="18" y="527" fill="#fab387" textLength="657.5" lengthAdjust="spacingAndGlyphs">  [manual] 5 offboarding steps outside Okta flagged for a human (listed below)</text>
+<text x="18" y="547" fill="#7f849c" textLength="25.3" lengthAdjust="spacingAndGlyphs">...</text>
+<text x="18" y="567" fill="#89b4fa" textLength="75.9" lengthAdjust="spacingAndGlyphs">[summary]</text>
+<text x="18" y="587" fill="#cdd6f4" textLength="581.7" lengthAdjust="spacingAndGlyphs">JML run 36392b68ba60 [DRY-RUN] on demo fixtures (offline, no network)</text>
+<text x="18" y="607" fill="#cdd6f4" textLength="345.6" lengthAdjust="spacingAndGlyphs">HRIS diff: 2 joiners, 2 movers, 2 leavers</text>
+<text x="18" y="627" fill="#cdd6f4" textLength="421.5" lengthAdjust="spacingAndGlyphs">Changes planned: 19, errors: 0, already in sync: 0</text>
+<text x="18" y="647" fill="#cdd6f4" textLength="632.2" lengthAdjust="spacingAndGlyphs">Manual follow-up needed: emery.stone@example.test, harper.vale@example.test</text>
+<text x="18" y="687" fill="#cdd6f4" textLength="607.0" lengthAdjust="spacingAndGlyphs">Dry-run: nothing was changed. Re-run with --apply to make these changes.</text>
+</g>
+</svg>

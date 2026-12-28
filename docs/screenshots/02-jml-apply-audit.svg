@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="752" height="510" viewBox="0 0 752 510">
+<rect width="752" height="510" rx="10" fill="#1e1e2e"/>
+<rect width="752" height="34" rx="10" fill="#313244"/>
+<rect y="24" width="752" height="10" fill="#313244"/>
+<circle cx="20" cy="17.0" r="6" fill="#f38ba8"/>
+<circle cx="40" cy="17.0" r="6" fill="#f9e2af"/>
+<circle cx="60" cy="17.0" r="6" fill="#a6e3a1"/>
+<text x="376.0" y="22.0" fill="#7f849c" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="13" text-anchor="middle">JML --apply, then the JSON Lines audit log</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve">
+<text x="18" y="67" fill="#a6e3a1" textLength="286.6" lengthAdjust="spacingAndGlyphs">$ python -m src.jml --demo --apply</text>
+<text x="18" y="87" fill="#89b4fa" textLength="480.5" lengthAdjust="spacingAndGlyphs">-- LEAVER  emery.stone@example.test  (terminated in HRIS)</text>
+<text x="18" y="107" fill="#a6e3a1" textLength="236.0" lengthAdjust="spacingAndGlyphs">  [+]    suspend_user       </text>
+<text x="18" y="127" fill="#a6e3a1" textLength="379.3" lengthAdjust="spacingAndGlyphs">  [+]    clear_sessions     oauth_tokens=True</text>
+<text x="18" y="147" fill="#89b4fa" textLength="370.9" lengthAdjust="spacingAndGlyphs">  [info] previous groups: All-Staff, Finance</text>
+<text x="18" y="167" fill="#a6e3a1" textLength="362.5" lengthAdjust="spacingAndGlyphs">  [+]    remove_from_group  group=All-Staff</text>
+<text x="18" y="187" fill="#a6e3a1" textLength="345.6" lengthAdjust="spacingAndGlyphs">  [+]    remove_from_group  group=Finance</text>
+<text x="18" y="207" fill="#fab387" textLength="657.5" lengthAdjust="spacingAndGlyphs">  [manual] 5 offboarding steps outside Okta flagged for a human (listed below)</text>
+<text x="18" y="227" fill="#7f849c" textLength="25.3" lengthAdjust="spacingAndGlyphs">...</text>
+<text x="18" y="247" fill="#89b4fa" textLength="118.0" lengthAdjust="spacingAndGlyphs">[notification]</text>
+<text x="18" y="267" fill="#cdd6f4" textLength="581.7" lengthAdjust="spacingAndGlyphs">JML run 143e9727fa0a [APPLIED] on demo fixtures (offline, no network)</text>
+<text x="18" y="287" fill="#cdd6f4" textLength="345.6" lengthAdjust="spacingAndGlyphs">HRIS diff: 2 joiners, 2 movers, 2 leavers</text>
+<text x="18" y="307" fill="#cdd6f4" textLength="421.5" lengthAdjust="spacingAndGlyphs">Changes applied: 19, errors: 0, already in sync: 0</text>
+<text x="18" y="327" fill="#cdd6f4" textLength="632.2" lengthAdjust="spacingAndGlyphs">Manual follow-up needed: emery.stone@example.test, harper.vale@example.test</text>
+<text x="18" y="367" fill="#cdd6f4" textLength="564.8" lengthAdjust="spacingAndGlyphs">out/audit.jsonl: last 6 applied entries (one JSON object per line):</text>
+<text x="18" y="387" fill="#cdd6f4" textLength="716.5" lengthAdjust="spacingAndGlyphs">  2026-12-28T20:51:29Z  suspend_user             harper.vale@example.test     success</text>
+<text x="18" y="407" fill="#cdd6f4" textLength="716.5" lengthAdjust="spacingAndGlyphs">  2026-12-28T20:51:29Z  clear_sessions           harper.vale@example.test     success</text>
+<text x="18" y="427" fill="#cdd6f4" textLength="691.3" lengthAdjust="spacingAndGlyphs">  2026-12-28T20:51:29Z  record_previous_groups   harper.vale@example.test     info</text>
+<text x="18" y="447" fill="#cdd6f4" textLength="716.5" lengthAdjust="spacingAndGlyphs">  2026-12-28T20:51:29Z  remove_from_group        harper.vale@example.test     success</text>
+<text x="18" y="467" fill="#cdd6f4" textLength="716.5" lengthAdjust="spacingAndGlyphs">  2026-12-28T20:51:29Z  remove_from_group        harper.vale@example.test     success</text>
+<text x="18" y="487" fill="#cdd6f4" textLength="708.1" lengthAdjust="spacingAndGlyphs">  2026-12-28T20:51:29Z  manual_deprovisioning    harper.vale@example.test     manual</text>
+</g>
+</svg>

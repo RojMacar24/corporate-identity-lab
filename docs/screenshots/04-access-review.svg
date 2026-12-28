@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="938" height="530" viewBox="0 0 938 530">
+<rect width="938" height="530" rx="10" fill="#1e1e2e"/>
+<rect width="938" height="34" rx="10" fill="#313244"/>
+<rect y="24" width="938" height="10" fill="#313244"/>
+<circle cx="20" cy="17.0" r="6" fill="#f38ba8"/>
+<circle cx="40" cy="17.0" r="6" fill="#f9e2af"/>
+<circle cx="60" cy="17.0" r="6" fill="#a6e3a1"/>
+<text x="469.0" y="22.0" fill="#7f849c" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="13" text-anchor="middle">Access review (read-only)</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve">
+<text x="18" y="67" fill="#a6e3a1" textLength="303.5" lengthAdjust="spacingAndGlyphs">$ python -m src.access_review --demo</text>
+<text x="18" y="107" fill="#cdd6f4" textLength="733.4" lengthAdjust="spacingAndGlyphs">Reference time: 2026-12-15 12:00 UTC   users reviewed: 13   inactive threshold: 30 days</text>
+<text x="18" y="147" fill="#cdd6f4" textLength="320.3" lengthAdjust="spacingAndGlyphs">  [2]  Active users with no MFA factor</text>
+<text x="18" y="167" fill="#f38ba8" textLength="607.0" lengthAdjust="spacingAndGlyphs">         - HIGH   devon.park@example.test: no active MFA factor enrolled</text>
+<text x="18" y="187" fill="#f38ba8" textLength="615.4" lengthAdjust="spacingAndGlyphs">         - HIGH   logan.shore@example.test: no active MFA factor enrolled</text>
+<text x="18" y="207" fill="#cdd6f4" textLength="286.6" lengthAdjust="spacingAndGlyphs">  [3]  Users with Okta admin roles</text>
+<text x="18" y="227" fill="#f38ba8" textLength="868.3" lengthAdjust="spacingAndGlyphs">         - HIGH   blake.marsh@example.test: Organization Administrator (ORG_ADMIN), assigned 2026-12-14</text>
+<text x="18" y="247" fill="#cdd6f4" textLength="278.2" lengthAdjust="spacingAndGlyphs">             (NEW: within 7 days)</text>
+<text x="18" y="267" fill="#f38ba8" textLength="843.0" lengthAdjust="spacingAndGlyphs">         - HIGH   kendall.frost@example.test: Super Administrator (SUPER_ADMIN), assigned 2026-01-05</text>
+<text x="18" y="287" fill="#fab387" textLength="902.0" lengthAdjust="spacingAndGlyphs">         - MEDIUM jordan.reyes@example.test: Help Desk Administrator (HELP_DESK_ADMIN), assigned 2026-02-01</text>
+<text x="18" y="307" fill="#cdd6f4" textLength="320.3" lengthAdjust="spacingAndGlyphs">  [1]  Suspended users still in groups</text>
+<text x="18" y="327" fill="#fab387" textLength="564.8" lengthAdjust="spacingAndGlyphs">         - MEDIUM sam.rowe@example.test: still in: All-Staff, Sales</text>
+<text x="18" y="347" fill="#cdd6f4" textLength="354.1" lengthAdjust="spacingAndGlyphs">  [1]  Active users with no recent sign-in</text>
+<text x="18" y="367" fill="#fab387" textLength="682.8" lengthAdjust="spacingAndGlyphs">         - MEDIUM finley.hart@example.test: last sign-in 2026-10-16 (60 days ago)</text>
+<text x="18" y="387" fill="#cdd6f4" textLength="210.8" lengthAdjust="spacingAndGlyphs">  [1]  Users in no groups</text>
+<text x="18" y="407" fill="#f9e2af" textLength="699.7" lengthAdjust="spacingAndGlyphs">         - LOW    jordan.reyes@example.test: member of no groups (besides Everyone)</text>
+<text x="18" y="427" fill="#cdd6f4" textLength="598.5" lengthAdjust="spacingAndGlyphs">  [1]  Users whose only MFA is SMS, voice, email or a security question</text>
+<text x="18" y="447" fill="#f9e2af" textLength="531.1" lengthAdjust="spacingAndGlyphs">         - LOW    finley.hart@example.test: only factor(s): sms</text>
+<text x="18" y="487" fill="#cdd6f4" textLength="598.5" lengthAdjust="spacingAndGlyphs">Findings: 9   report: out/access_review.md   csv: out/access_review.csv</text>
+<text x="18" y="507" fill="#cdd6f4" textLength="261.3" lengthAdjust="spacingAndGlyphs">Read-only: nothing was changed.</text>
+</g>
+</svg>

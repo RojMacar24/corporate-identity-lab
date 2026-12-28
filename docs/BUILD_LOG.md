@@ -38,7 +38,9 @@ the way. Built with Claude Code and reviewed by the repo owner.
 ### Block 6: showcase and publish prep
 - [x] `tasks.py demo [--pace]`, `record`, `check`; `demo/demo.tape` (VHS)
 - [x] README, CI workflow (Ubuntu + Windows, Python 3.11 + 3.12, no secrets), pre-publish checks (129 tests passing)
-- [ ] Record the GIF and screenshots (needs VHS), take Okta console screenshots
+- [x] Screenshots: terminal images generated from real output (`demo/make_screenshots.py`), Okta console
+      screenshots from the live run (IP redacted), explained in `docs/walkthrough.md`
+- [ ] Demo GIF (optional, needs VHS)
 - [x] Live run against the test org (OAuth service app, new key pair after moving to a new machine):
       seed apply (8 groups, 10 users, 22 memberships, 0 errors), JML apply (19 changes, 0 errors),
       JML re-run planned 0 changes, access review, detections over the live System Log (0 alerts, as expected)

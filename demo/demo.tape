@@ -1,4 +1,4 @@
-# VHS tape: records the offline demo as demo/demo.gif, plus PNG screenshots for the README.
+# VHS tape: records the offline demo as demo/demo.gif.
 # Run from the repo root:  python tasks.py record   (or: vhs demo/demo.tape)
 # Needs vhs, ttyd and ffmpeg (macOS: brew install vhs). Everything shown is fake demo data.
 # On Windows, change the Shell to "powershell" and the activate line to .venv\Scripts\Activate.ps1
@@ -23,21 +23,11 @@ Type "python tasks.py demo --pace"
 Sleep 500ms
 Enter
 
-# tasks.py prints "[n/7 done]" after each step and pauses, so each screenshot shows that step.
-Wait+Screen@120s /\[2\/7 done\]/
-Screenshot docs/screenshots/01-jml-dry-run.png
-Wait+Screen@120s /\[3\/7 done\]/
-Screenshot docs/screenshots/02-jml-apply-audit.png
-Wait+Screen@120s /\[5\/7 done\]/
-Screenshot docs/screenshots/03-access-review.png
-Wait+Screen@120s /\[6\/7 done\]/
-Screenshot docs/screenshots/04-detections.png
+# Screenshots for the docs come from demo/make_screenshots.py; this tape only makes the GIF.
 Wait+Screen@120s /Demo finished/
 Sleep 3s
 
 Type "clear && python tasks.py test"
 Enter
 Wait+Screen@120s /passed/
-Sleep 1s
-Screenshot docs/screenshots/05-pytest.png
-Sleep 2s
+Sleep 3s

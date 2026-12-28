@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="887" height="550" viewBox="0 0 887 550">
+<rect width="887" height="550" rx="10" fill="#1e1e2e"/>
+<rect width="887" height="34" rx="10" fill="#313244"/>
+<rect y="24" width="887" height="10" fill="#313244"/>
+<circle cx="20" cy="17.0" r="6" fill="#f38ba8"/>
+<circle cx="40" cy="17.0" r="6" fill="#f9e2af"/>
+<circle cx="60" cy="17.0" r="6" fill="#a6e3a1"/>
+<text x="443.5" y="22.0" fill="#7f849c" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="13" text-anchor="middle">Running it again changes nothing (idempotent)</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve">
+<text x="18" y="67" fill="#a6e3a1" textLength="413.1" lengthAdjust="spacingAndGlyphs">$ python -m src.jml --demo --apply   # second run</text>
+<text x="18" y="87" fill="#89b4fa" textLength="590.1" lengthAdjust="spacingAndGlyphs">-- JOINER  morgan.pike@example.test  (Engineering / Software Engineer)</text>
+<text x="18" y="107" fill="#a6e3a1" textLength="328.8" lengthAdjust="spacingAndGlyphs">  [ok]   already provisioned, no change</text>
+<text x="18" y="147" fill="#89b4fa" textLength="539.5" lengthAdjust="spacingAndGlyphs">-- JOINER  quinn.ash@example.test  (Finance / Financial Analyst)</text>
+<text x="18" y="167" fill="#a6e3a1" textLength="328.8" lengthAdjust="spacingAndGlyphs">  [ok]   already provisioned, no change</text>
+<text x="18" y="207" fill="#89b4fa" textLength="741.8" lengthAdjust="spacingAndGlyphs">-- MOVER   casey.lund@example.test  Sales/Account Executive -&gt; Finance/Financial Analyst</text>
+<text x="18" y="227" fill="#a6e3a1" textLength="337.2" lengthAdjust="spacingAndGlyphs">  [ok]   already matches HRIS, no change</text>
+<text x="18" y="247" fill="#fab387" textLength="691.3" lengthAdjust="spacingAndGlyphs">  [review] keeps groups outside the role map: Project-Atlas (confirm with manager)</text>
+<text x="18" y="287" fill="#89b4fa" textLength="851.4" lengthAdjust="spacingAndGlyphs">-- MOVER   logan.shore@example.test  Engineering/Software Engineer -&gt; Engineering/Engineering Manager</text>
+<text x="18" y="307" fill="#a6e3a1" textLength="337.2" lengthAdjust="spacingAndGlyphs">  [ok]   already matches HRIS, no change</text>
+<text x="18" y="347" fill="#89b4fa" textLength="480.5" lengthAdjust="spacingAndGlyphs">-- LEAVER  emery.stone@example.test  (terminated in HRIS)</text>
+<text x="18" y="367" fill="#a6e3a1" textLength="514.2" lengthAdjust="spacingAndGlyphs">  [ok]   already offboarded (SUSPENDED, no groups), no change</text>
+<text x="18" y="407" fill="#89b4fa" textLength="531.1" lengthAdjust="spacingAndGlyphs">-- LEAVER  harper.vale@example.test  (missing from HRIS export)</text>
+<text x="18" y="427" fill="#a6e3a1" textLength="514.2" lengthAdjust="spacingAndGlyphs">  [ok]   already offboarded (SUSPENDED, no groups), no change</text>
+<text x="18" y="447" fill="#7f849c" textLength="25.3" lengthAdjust="spacingAndGlyphs">...</text>
+<text x="18" y="467" fill="#89b4fa" textLength="75.9" lengthAdjust="spacingAndGlyphs">[summary]</text>
+<text x="18" y="487" fill="#cdd6f4" textLength="581.7" lengthAdjust="spacingAndGlyphs">JML run ef4209893415 [APPLIED] on demo fixtures (offline, no network)</text>
+<text x="18" y="507" fill="#cdd6f4" textLength="345.6" lengthAdjust="spacingAndGlyphs">HRIS diff: 2 joiners, 2 movers, 2 leavers</text>
+<text x="18" y="527" fill="#cdd6f4" textLength="413.1" lengthAdjust="spacingAndGlyphs">Changes applied: 0, errors: 0, already in sync: 6</text>
+</g>
+</svg>

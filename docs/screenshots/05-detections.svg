@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="938" height="710" viewBox="0 0 938 710">
+<rect width="938" height="710" rx="10" fill="#1e1e2e"/>
+<rect width="938" height="34" rx="10" fill="#313244"/>
+<rect y="24" width="938" height="10" fill="#313244"/>
+<circle cx="20" cy="17.0" r="6" fill="#f38ba8"/>
+<circle cx="40" cy="17.0" r="6" fill="#f9e2af"/>
+<circle cx="60" cy="17.0" r="6" fill="#a6e3a1"/>
+<text x="469.0" y="22.0" fill="#7f849c" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="13" text-anchor="middle">Detections over the Okta System Log</text>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" xml:space="preserve">
+<text x="18" y="67" fill="#a6e3a1" textLength="337.2" lengthAdjust="spacingAndGlyphs">$ python -m src.detections.runner --demo</text>
+<text x="18" y="107" fill="#cdd6f4" textLength="564.8" lengthAdjust="spacingAndGlyphs">Source: demo fixtures (offline, no network)   events: 27   rules: 3</text>
+<text x="18" y="147" fill="#f38ba8" textLength="674.4" lengthAdjust="spacingAndGlyphs">[HIGH] MFA reset followed by sign-in or new device  (okta-mfa-reset-then-access)</text>
+<text x="18" y="167" fill="#cdd6f4" textLength="295.1" lengthAdjust="spacingAndGlyphs">  user    : devon.park@example.test</text>
+<text x="18" y="187" fill="#cdd6f4" textLength="345.6" lengthAdjust="spacingAndGlyphs">  when    : 2026-12-14 09:00 -&gt; 09:12 UTC</text>
+<text x="18" y="207" fill="#cdd6f4" textLength="859.9" lengthAdjust="spacingAndGlyphs">  what    : jordan.reyes@example.test reset all MFA factors for devon.park@example.test; 12 min later:</text>
+<text x="18" y="227" fill="#cdd6f4" textLength="792.4" lengthAdjust="spacingAndGlyphs">            sign-in from 203.0.113.77 (Amsterdam, Netherlands) [New Geo-Location=POSITIVE, New</text>
+<text x="18" y="247" fill="#cdd6f4" textLength="893.6" lengthAdjust="spacingAndGlyphs">            Device=POSITIVE, New IP=POSITIVE, New State=POSITIVE, New Country=POSITIVE, Velocity=POSITIVE]</text>
+<text x="18" y="267" fill="#cdd6f4" textLength="269.8" lengthAdjust="spacingAndGlyphs">  mitre   : T1556.006, T1098.005</text>
+<text x="18" y="287" fill="#cdd6f4" textLength="682.8" lengthAdjust="spacingAndGlyphs">  runbook : docs/ir_runbook.md#rule-1-mfa-reset-followed-by-sign-in-or-new-device</text>
+<text x="18" y="307" fill="#cdd6f4" textLength="413.1" lengthAdjust="spacingAndGlyphs">  alert_id: 4289578d69492269  (2 evidence events)</text>
+<text x="18" y="347" fill="#f38ba8" textLength="472.1" lengthAdjust="spacingAndGlyphs">[HIGH] New admin role granted  (okta-admin-role-granted)</text>
+<text x="18" y="367" fill="#cdd6f4" textLength="303.5" lengthAdjust="spacingAndGlyphs">  user    : blake.marsh@example.test</text>
+<text x="18" y="387" fill="#cdd6f4" textLength="345.6" lengthAdjust="spacingAndGlyphs">  when    : 2026-12-14 16:30 -&gt; 16:30 UTC</text>
+<text x="18" y="407" fill="#cdd6f4" textLength="868.3" lengthAdjust="spacingAndGlyphs">  what    : kendall.frost@example.test granted &#x27;Organization Administrator&#x27; to blake.marsh@example.test</text>
+<text x="18" y="427" fill="#cdd6f4" textLength="177.0" lengthAdjust="spacingAndGlyphs">  mitre   : T1098.003</text>
+<text x="18" y="447" fill="#cdd6f4" textLength="505.8" lengthAdjust="spacingAndGlyphs">  runbook : docs/ir_runbook.md#rule-2-new-admin-role-granted</text>
+<text x="18" y="467" fill="#cdd6f4" textLength="413.1" lengthAdjust="spacingAndGlyphs">  alert_id: d82ecad26ad405d5  (1 evidence events)</text>
+<text x="18" y="507" fill="#f38ba8" textLength="682.8" lengthAdjust="spacingAndGlyphs">[HIGH] Failed sign-ins followed by a success  (okta-failed-sign-ins-then-success)</text>
+<text x="18" y="527" fill="#cdd6f4" textLength="295.1" lengthAdjust="spacingAndGlyphs">  user    : casey.lund@example.test</text>
+<text x="18" y="547" fill="#cdd6f4" textLength="345.6" lengthAdjust="spacingAndGlyphs">  when    : 2026-12-14 22:01 -&gt; 22:08 UTC</text>
+<text x="18" y="567" fill="#cdd6f4" textLength="902.0" lengthAdjust="spacingAndGlyphs">  what    : 6 failed sign-ins for casey.lund@example.test from 203.0.113.50, then a successful sign-in from</text>
+<text x="18" y="587" fill="#cdd6f4" textLength="699.7" lengthAdjust="spacingAndGlyphs">            203.0.113.50 (Frankfurt, Germany) (7 min from first failure to success)</text>
+<text x="18" y="607" fill="#cdd6f4" textLength="269.8" lengthAdjust="spacingAndGlyphs">  mitre   : T1110.001, T1078.004</text>
+<text x="18" y="627" fill="#cdd6f4" textLength="632.2" lengthAdjust="spacingAndGlyphs">  runbook : docs/ir_runbook.md#rule-3-failed-sign-ins-followed-by-a-success</text>
+<text x="18" y="647" fill="#cdd6f4" textLength="413.1" lengthAdjust="spacingAndGlyphs">  alert_id: f9bad5fffe00ae71  (7 evidence events)</text>
+<text x="18" y="687" fill="#cdd6f4" textLength="370.9" lengthAdjust="spacingAndGlyphs">3 alert(s). Full alert JSON: out/alerts.json</text>
+</g>
+</svg>

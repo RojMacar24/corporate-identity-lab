@@ -5,19 +5,9 @@
 An Okta-based lab for **joiner/mover/leaver automation, access reviews and detections-as-code**,
 with an **offline demo mode** that runs with zero credentials.
 
-<!-- DEMO-GIF: replaced by the recorded demo (python tasks.py record) -->
+![Detections firing on the demo org](docs/screenshots/05-detections.svg)
 
-```text
-$ python tasks.py demo
-...
-[HIGH] MFA reset followed by sign-in or new device  (okta-mfa-reset-then-access)
-  user    : devon.park@example.test
-  when    : 2026-12-14 09:00 -> 09:12 UTC
-  what    : jordan.reyes@example.test reset all MFA factors for devon.park@example.test; 12 min later:
-            sign-in from 203.0.113.77 (Amsterdam, Netherlands) [New Geo-Location=POSITIVE, New Device=POSITIVE, ...]
-  mitre   : T1556.006, T1098.005
-  runbook : docs/ir_runbook.md#rule-1-mfa-reset-followed-by-sign-in-or-new-device
-```
+**[See the full walkthrough with screenshots →](docs/walkthrough.md)**, including a live run against a real Okta org.
 
 All people, emails (`@example.test`) and IPs (RFC 5737 ranges) in this repo are fake.
 
@@ -126,9 +116,17 @@ section of the [IR runbook](docs/ir_runbook.md).
 
 ## Screenshots
 
-Terminal screenshots are recorded with VHS (`python tasks.py record`). Okta console screenshots
-are taken by hand from a test org, following the redaction rules in
-[docs/screenshots/README.md](docs/screenshots/README.md).
+The [walkthrough](docs/walkthrough.md) explains every screenshot. A few highlights:
+
+| JML dry-run: HR changes become a plan | Re-running changes nothing |
+|---|---|
+| ![JML dry-run](docs/screenshots/01-jml-dry-run.svg) | ![Idempotent re-run](docs/screenshots/03-jml-rerun-idempotent.svg) |
+| **The result in a real Okta org** | **Okta's System Log: the service app made the changes** |
+| ![Okta people](docs/screenshots/okta-01-people.png) | ![Okta System Log](docs/screenshots/okta-03-system-log-jml-changes.png) |
+
+Terminal screenshots are generated from real command output by `demo/make_screenshots.py`.
+Okta screenshots come from my own trial org (fake users only, IP address blacked out), following
+the redaction rules in [docs/screenshots/README.md](docs/screenshots/README.md).
 
 ## Limitations
 
