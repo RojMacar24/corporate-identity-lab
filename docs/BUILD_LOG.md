@@ -40,7 +40,8 @@ the way. Built with Claude Code and reviewed by the repo owner.
 - [x] README, CI workflow (Ubuntu + Windows, Python 3.11 + 3.12, no secrets), pre-publish checks (129 tests passing)
 - [x] Screenshots: terminal images generated from real output (`demo/make_screenshots.py`), Okta console
       screenshots from the live run (IP redacted), explained in `docs/walkthrough.md`
-- [ ] Demo GIF (optional, needs VHS)
+- [x] Demo GIF: `demo/make_demo_gif.py` draws it from real command output plus the Okta screenshots
+      (Pillow), so VHS isn't needed; README restructured around it, live setup moved to `docs/SETUP.md`
 - [x] Live run against the test org (OAuth service app, new key pair after moving to a new machine):
       seed apply (8 groups, 10 users, 22 memberships, 0 errors), JML apply (19 changes, 0 errors),
       JML re-run planned 0 changes, access review, detections over the live System Log (0 alerts, as expected)

@@ -176,4 +176,4 @@ python tasks.py demo --step          # the whole flow offline, one step at a tim
 python demo/make_screenshots.py      # regenerate the terminal screenshots
 ```
 
-Live runs need your own test org; see [Live setup](../README.md#live-setup-your-own-okta-test-org).
+Live runs need your own test org; see [SETUP.md](SETUP.md#2-your-own-okta-test-org).

@@ -124,32 +124,41 @@ def save(name: str, title: str, command: str, lines: list[str]) -> None:
     print(f"wrote {path.relative_to(ROOT).as_posix()}  ({len(lines) + 1} lines)")
 
 
-def offline() -> None:
+Scene = tuple[str, str, str, list[str]]   # (file name, window title, command, output lines)
+
+
+def offline_scenes() -> list[Scene]:
+    """Run each offline demo step for real and keep the interesting part of its output."""
     sys.path.insert(0, str(ROOT))
     from src.okta_client import reset_demo_state
     from tasks import audit_tail
 
     reset_demo_state()
     (ROOT / "out" / "audit.jsonl").unlink(missing_ok=True)
+    scenes: list[Scene] = []
 
     dry = run("-m", "src.jml", "--demo")
-    save("01-jml-dry-run", "JML dry-run: HR changes become a plan, nothing is changed", "python -m src.jml --demo",
-         pick(dry, "=====", "HRIS diff", "-- JOINER  morgan", "-- MOVER   casey", "-- LEAVER  emery", "[summary]", "Dry-run:"))
+    scenes.append(("01-jml-dry-run", "JML dry-run: HR changes become a plan, nothing is changed",
+                   "python -m src.jml --demo",
+                   pick(dry, "=====", "HRIS diff", "-- JOINER  morgan", "-- MOVER   casey", "-- LEAVER  emery",
+                        "[summary]", "Dry-run:")))
 
     applied = run("-m", "src.jml", "--demo", "--apply")
     tail = audit_tail(6).strip().splitlines()
-    save("02-jml-apply-audit", "JML --apply, then the JSON Lines audit log", "python -m src.jml --demo --apply",
-         pick(applied, "-- LEAVER  emery", "[notification]") + ["", *tail])
+    scenes.append(("02-jml-apply-audit", "JML --apply, then the JSON Lines audit log",
+                   "python -m src.jml --demo --apply", pick(applied, "-- LEAVER  emery", "[notification]") + ["", *tail]))
 
     again = run("-m", "src.jml", "--demo", "--apply")
-    save("03-jml-rerun-idempotent", "Running it again changes nothing (idempotent)",
-         "python -m src.jml --demo --apply   # second run", pick(again, "-- ", "[summary]"))
+    scenes.append(("03-jml-rerun-idempotent", "Running it again changes nothing (idempotent)",
+                   "python -m src.jml --demo --apply   # second run", pick(again, "-- ", "[summary]")))
 
-    save("04-access-review", "Access review (read-only)", "python -m src.access_review --demo",
-         [l for l in run("-m", "src.access_review", "--demo") if not l.startswith("=====") and "ACCESS REVIEW" not in l])
+    scenes.append(("04-access-review", "Access review (read-only)", "python -m src.access_review --demo",
+                   [l for l in run("-m", "src.access_review", "--demo")
+                    if not l.startswith("=====") and "ACCESS REVIEW" not in l]))
 
-    save("05-detections", "Detections over the Okta System Log", "python -m src.detections.runner --demo",
-         [l for l in run("-m", "src.detections.runner", "--demo") if not l.startswith("=====") and "DETECTIONS" not in l])
+    scenes.append(("05-detections", "Detections over the Okta System Log", "python -m src.detections.runner --demo",
+                   [l for l in run("-m", "src.detections.runner", "--demo")
+                    if not l.startswith("=====") and "DETECTIONS" not in l]))
 
     summary = [l for l in run("-m", "pytest") if re.search(r"\d+ passed", l)]   # pytest.ini adds -q
     near = [l.replace("tests/test_detections.py::", "") for l in
@@ -157,9 +166,15 @@ def offline() -> None:
                 "-p", "no:cacheprovider")  # -vv: pytest.ini already adds -q
             if "PASSED" in l]
     near = [re.sub(r"\s+\[\s*\d+%\]$", "", l) for l in near]
-    save("06-tests", "Tests: including attacks that must NOT alert", "python -m pytest",
-         summary + ["", "$ python -m pytest tests/test_detections.py -k near_misses -v", *near])
+    scenes.append(("06-tests", "Tests: including attacks that must NOT alert", "python -m pytest",
+                   summary + ["", "$ python -m pytest tests/test_detections.py -k near_misses -v", *near]))
     reset_demo_state()
+    return scenes
+
+
+def offline() -> None:
+    for name, title, command, lines in offline_scenes():
+        save(name, title, command, lines)
 
 
 def live() -> None:

@@ -119,7 +119,11 @@ def task_demo(args) -> int:
 # -------------------------------------------------------------------------- record
 
 RECORD_HELP = """\
-VHS isn't installed, so here's how to make the GIF and screenshots.
+VHS isn't installed. The simplest option needs no system software:
+  python -m pip install pillow && python demo/make_demo_gif.py      (builds docs/demo.gif)
+  python demo/make_screenshots.py                                    (terminal screenshots)
+
+Or record the terminal yourself:
 
 Option A: VHS (records demo/demo.tape -> demo/demo.gif + docs/screenshots/*.png)
   macOS:   install Homebrew from https://brew.sh, then:  brew install vhs
