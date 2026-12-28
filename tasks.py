@@ -216,7 +216,8 @@ def task_check(_args) -> int:
         ignored = subprocess.run(["git", "check-ignore", "-q", "--no-index", probe], cwd=ROOT).returncode == 0
         if not ignored:
             bad.append(f"{path} is not gitignored")
-        if any(t == path or t.startswith(path) for t in tracked):
+        # Folders: anything inside them. Files: exact name only (.env.example is meant to be public).
+        if any(t.startswith(path) if path.endswith("/") else t == path for t in tracked):
             bad.append(f"{path} is tracked by git")
     report("private files (.env, private/, CLAUDE_CODE_PROMPT.md, out/) ignored and untracked", not bad, bad)
 
