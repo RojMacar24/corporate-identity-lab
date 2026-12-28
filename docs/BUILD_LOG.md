@@ -19,7 +19,7 @@ the way. Built with Claude Code and reviewed by the repo owner.
 - [x] Tests: each path, idempotency, partial-failure resume, dry-run, allowlist, notification (61 passing)
 - [x] Demo check: apply twice -> second run reports "Changes applied: 0, already in sync: 6"
 - [x] Live auth: OAuth 2.0 service app with `private_key_jwt` (`src/okta_auth.py`, `keygen` + `check` commands); API token kept as a fallback (77 passing)
-- [ ] Live checkpoint: read-only `check`, then seed + JML dry-runs against the test org; `--apply` only after review
+- [x] Live checkpoint: read-only `check`, then seed + JML dry-runs against the test org; `--apply` only after review
 
 ### Block 3: access review
 - [x] `src/access_review.py`: CSV + Markdown report with recommended actions (no MFA, SMS-only MFA, admin roles,
@@ -39,7 +39,10 @@ the way. Built with Claude Code and reviewed by the repo owner.
 - [x] `tasks.py demo [--pace]`, `record`, `check`; `demo/demo.tape` (VHS)
 - [x] README, CI workflow (Ubuntu + Windows, Python 3.11 + 3.12, no secrets), pre-publish checks (129 tests passing)
 - [ ] Record the GIF and screenshots (needs VHS), take Okta console screenshots
-- [ ] Live checkpoint against the test org
+- [x] Live run against the test org (OAuth service app, new key pair after moving to a new machine):
+      seed apply (8 groups, 10 users, 22 memberships, 0 errors), JML apply (19 changes, 0 errors),
+      JML re-run planned 0 changes, access review, detections over the live System Log (0 alerts, as expected)
+- [ ] Attack simulation checklist in the test org, then detections against the live log
 
 ## Design decisions
 
@@ -80,6 +83,15 @@ the way. Built with Claude Code and reviewed by the repo owner.
 | `tasks.py check` reads private words to look for from a gitignored denylist | Listing your real name or employer in a public script would publish them. |
 
 ## Okta API notes (checked 2026-12, developer.okta.com)
+
+Learned from the live run:
+- Token errors seen while setting up the service app, in order: `invalid_client` (client ID typo),
+  `invalid_dpop_proof` (DPoP required by default on the new app), `consent_required` (no scopes granted
+  yet). Each now has a plain-English hint in `src/okta_auth.py`.
+- With the *Organization Administrator* role, `GET /api/v1/users/{id}/roles` returned 403 for every
+  user, even with `okta.roles.read` granted. The access review marks the admin-role check "not available".
+- Seeded users are STAGED, so JML deactivates (rather than suspends) them as leavers: Okta only
+  suspends ACTIVE users.
 
 - Rate limits: `X-Rate-Limit-Limit`, `-Remaining`, `-Reset` (UTC epoch seconds); HTTP 429 when exceeded.
   Okta's docs don't promise a `Retry-After` header; the client uses it if present, otherwise `X-Rate-Limit-Reset`.

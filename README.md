@@ -134,10 +134,16 @@ are taken by hand from a test org, following the redaction rules in
 
 - **A lab, not production.** It runs against a personal test org with synthetic users. It has not
   been run in a company environment, and there are no real-world metrics here.
-- **Live mode** uses the documented Okta Management API and is covered by tests with mocked HTTP
-  responses. Free and trial orgs can lack features (for example, the Okta Workflows active-flow cap,
-  or some admin roles). Scripts degrade gracefully: the access review marks a check as "not available"
-  if the API answers 401/403.
+- **Live mode** has been run against my own Okta trial org with the OAuth service app: the
+  read-only `check`, seed (dry-run, then `--apply`), JML (dry-run, `--apply`, then a re-run that
+  planned 0 changes), the access review and the detections over the live System Log. Everything
+  is also covered by tests with mocked HTTP responses.
+- **Admin role check needs more rights.** With the *Organization Administrator* role, my org
+  answered 403 when listing users' admin role assignments, so the access review reports that check
+  as "not available" and runs the rest. Granting *Super Administrator* would fix it but breaks least
+  privilege; a custom admin role limited to viewing admin assignments is the better fix where
+  custom roles are available. Free and trial orgs can also lack other features (for example, the
+  Okta Workflows active-flow cap).
 - **Detections run on demand** over a bounded time window, not on a live stream. A pattern that
   starts just before the window can be missed. In production this logic would run in a SIEM on
   streamed System Log events.

@@ -124,6 +124,7 @@ def test_access_token_and_assertion_are_masked(key_file):
     ("invalid_scope", "The requested scope is invalid", "Okta API Scopes"),
     ("invalid_client", "The client_assertion signature is invalid.", "Public Keys"),
     ("invalid_dpop_proof", "The DPoP proof JWT header is missing.", "DPoP"),
+    ("consent_required", "You are not allowed any of the requested scopes.", "Okta API Scopes"),
 ])
 def test_token_errors_explain_the_fix(key_file, error, description, expect):
     auth, _, _ = make_auth(key_file, [make_response(400, {"error": error, "error_description": description},

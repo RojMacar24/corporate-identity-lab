@@ -128,6 +128,8 @@ _HINTS = {
                       "'Public key / Private key'.",
     "invalid_scope": "Grant these scopes in Okta: Applications > your service app > Okta API Scopes "
                      "(click Grant on each one).",
+    "consent_required": "No requested scope is granted yet. In Okta: Applications > your service app > "
+                        "Okta API Scopes, click Grant on each one.",
     "invalid_dpop_proof": "This app requires DPoP. For this lab, untick 'Require Demonstrating Proof of "
                           "Possession (DPoP) header in token requests' in the app's General tab.",
     "unauthorized_client": "The app must be an 'API Services' app with the Client Credentials grant.",
@@ -183,7 +185,7 @@ class ServiceAppAuth:
             hint = _HINTS.get(error, "")
             if "dpop" in description.lower():
                 hint = _HINTS["invalid_dpop_proof"]
-            if error == "invalid_scope":
+            if error in ("invalid_scope", "consent_required"):
                 hint += f" Requested: {' '.join(self.scopes)}"
             raise OktaAuthError(resp.status_code, f"{error}: {description}" + (f"\n  Hint: {hint}" if hint else ""),
                                 error, method="POST", path="/oauth2/v1/token")
@@ -251,7 +253,9 @@ def _check(args: argparse.Namespace) -> int:
     except OktaAPIError as exc:
         print(f"[x] {exc}")
         return 1
-    if isinstance(client.auth, ServiceAppAuth):
+    # OAuth only. Not isinstance(): under `python -m src.okta_auth` this file runs as __main__, a
+    # different module object from the src.okta_auth that OktaClient imported, so the classes differ.
+    if getattr(client.auth, "refreshable", False):
         print(f"scopes granted : {' '.join(client.auth.granted_scopes)}")
     test_users = sum(u["profile"]["login"].lower().endswith("@example.test") for u in users)
     print(f"users visible  : {len(users)} ({test_users} @example.test; other logins not shown)")
