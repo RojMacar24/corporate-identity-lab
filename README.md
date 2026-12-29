@@ -9,7 +9,8 @@ account-takeover patterns in the Okta System Log, with an offline demo that runs
   <img src="docs/demo.gif" width="720" alt="Demo in 7 steps. 1: a JML dry-run turns HR changes into a plan for 2 joiners, 2 movers and 2 leavers without changing anything. 2: the same plan applied, with the JSON Lines audit log. 3: a second run plans 0 changes. 4: the fake users in a real Okta trial org, with the two leavers deactivated. 5: the Okta System Log showing the lab's service app removing group memberships. 6: an access review listing missing MFA, admin roles, an inactive user and a suspended user still in groups. 7: three detections firing: an MFA reset followed by a foreign sign-in, a new Org Admin role, and password guessing that succeeded.">
 </p>
 <p align="center"><em>The offline demo drawn from its real output, plus the same run in a real Okta trial org (fake users only).
-<a href="docs/walkthrough.md">Full walkthrough with screenshots →</a></em></p>
+Want to pause? <a href="#step-by-step">Open any step below</a> to see its screen standing still, or read the
+<a href="docs/walkthrough.md">full walkthrough with screenshots →</a></em></p>
 
 ## Highlights
 
@@ -64,15 +65,65 @@ A self-contained lab for the identity side of corporate security:
 
 ## Step by step
 
-The [walkthrough](docs/walkthrough.md) shows each step with a screenshot and explains what it means:
+The demo above, one screen at a time and in the same order. Click a step to open its screen. The
+[walkthrough](docs/walkthrough.md) explains each one in more detail.
 
-1. [**Plan first:**](docs/walkthrough.md#plan-first-the-dry-run) a dry-run turns the HR changes into a plan. Nothing changes.
-2. [**Apply,**](docs/walkthrough.md#apply-it-with-an-audit-trail) with every action in the audit log.
-3. [**Run it again:**](docs/walkthrough.md#run-it-again-nothing-changes) 0 changes. It's idempotent.
-4. [**In a real Okta org:**](docs/walkthrough.md#2-the-same-run-in-a-real-okta-org) the users, the groups and Okta's own System Log.
-5. [**Least privilege:**](docs/walkthrough.md#3-a-least-privilege-service-app) the service app's scopes and role.
-6. [**Access review:**](docs/walkthrough.md#4-access-review) missing MFA, admin roles, stale accounts.
-7. [**Detections:**](docs/walkthrough.md#5-detections) three alerts, and the look-alikes that stay quiet.
+<details>
+<summary><b>1. Plan first:</b> a dry-run turns the HR changes into a plan. Nothing changes.</summary>
+<br>
+<img src="docs/screenshots/01-jml-dry-run.svg" width="720" alt="JML dry-run: the plan for 2 joiners, 2 movers and 2 leavers, with 0 changes made">
+
+[More in the walkthrough →](docs/walkthrough.md#plan-first-the-dry-run)
+</details>
+
+<details>
+<summary><b>2. Apply:</b> the same plan, applied, with every action in the audit log.</summary>
+<br>
+<img src="docs/screenshots/02-jml-apply-audit.svg" width="720" alt="JML apply, followed by the JSON Lines audit log">
+
+[More in the walkthrough →](docs/walkthrough.md#apply-it-with-an-audit-trail)
+</details>
+
+<details>
+<summary><b>3. Run it again:</b> 0 changes. It's idempotent, so a failed run can simply be run again.</summary>
+<br>
+<img src="docs/screenshots/03-jml-rerun-idempotent.svg" width="720" alt="A second JML apply: 0 changes applied, 6 people already in sync">
+
+[More in the walkthrough →](docs/walkthrough.md#run-it-again-nothing-changes)
+</details>
+
+<details>
+<summary><b>4. In a real Okta org:</b> the fake users it created, and the two leavers deactivated.</summary>
+<br>
+<img src="docs/screenshots/okta-01-people.png" width="720" alt="Okta Directory, People: the lab's fake example.test users, with the two leavers deactivated">
+
+[More in the walkthrough →](docs/walkthrough.md#2-the-same-run-in-a-real-okta-org)
+</details>
+
+<details>
+<summary><b>5. Okta's own System Log:</b> the lab's service app making the changes, with only the access it needs.</summary>
+<br>
+<img src="docs/screenshots/okta-03-system-log-jml-changes.png" width="720" alt="Okta System Log: the lab's service app removing group memberships, with the client IP blacked out">
+
+[More in the walkthrough →](docs/walkthrough.md#oktas-own-audit-trail) ·
+[How the service app is locked down →](docs/walkthrough.md#3-a-least-privilege-service-app)
+</details>
+
+<details>
+<summary><b>6. Access review:</b> missing MFA, admin roles, stale accounts, and a suspended user still in groups.</summary>
+<br>
+<img src="docs/screenshots/04-access-review.svg" width="720" alt="Access review: 9 findings grouped by check, each with a severity. Read-only, nothing was changed.">
+
+[More in the walkthrough →](docs/walkthrough.md#4-access-review)
+</details>
+
+<details>
+<summary><b>7. Detections:</b> three alerts, and the look-alikes that stay quiet.</summary>
+<br>
+<img src="docs/screenshots/05-detections.svg" width="720" alt="Three detections firing: an MFA reset followed by a foreign sign-in, a new Org Admin role, and password guessing that succeeded">
+
+[More in the walkthrough →](docs/walkthrough.md#5-detections)
+</details>
 
 ## Run it yourself
 
