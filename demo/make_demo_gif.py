@@ -30,10 +30,12 @@ MONO_FONTS = ["/System/Library/Fonts/Menlo.ttc", "/System/Library/Fonts/SFNSMono
 SANS_FONTS = ["/System/Library/Fonts/Helvetica.ttc", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
               "C:/Windows/Fonts/segoeui.ttf"]
 
-# Which steps go in the GIF, in order, and how long the output stays on screen (ms).
-STEPS = [("01-jml-dry-run", 5000), ("02-jml-apply-audit", 4500), ("03-jml-rerun-idempotent", 3500),
-         ("okta-01-people.png", 4000), ("okta-03-system-log-jml-changes.png", 4000),
-         ("04-access-review", 5000), ("05-detections", 6500)]
+# Which steps go in the GIF, in order.
+STEPS = ["01-jml-dry-run", "02-jml-apply-audit", "03-jml-rerun-idempotent",
+         "okta-01-people.png", "okta-03-system-log-jml-changes.png",
+         "04-access-review", "05-detections"]
+HOLD_MS = 8000   # how long each finished screen stays up
+TYPED_MS = 1500  # the "command typed, no output yet" frame before each terminal screen
 OKTA_TITLES = {
     "okta-01-people.png": "Live Okta trial org: the users JML created, and the two leavers deactivated",
     "okta-03-system-log-jml-changes.png": "Live Okta trial org: the System Log shows the service app making the changes",
@@ -97,14 +99,14 @@ def main() -> None:
     frames: list[Image.Image] = []
     durations: list[int] = []
     total = len(STEPS)
-    for step, (name, hold_ms) in enumerate(STEPS, start=1):
+    for step, name in enumerate(STEPS, start=1):
         if name.endswith(".png"):
             frames.append(okta_frame(name, step, total))
-            durations.append(hold_ms)
+            durations.append(HOLD_MS)
         else:
             typed, full = terminal_frames(*scenes[name], step, total)
             frames += [typed, full]
-            durations += [900, hold_ms]
+            durations += [TYPED_MS, HOLD_MS]
 
     # One shared palette keeps colours stable between frames and the file small.
     palette_src = Image.new("RGB", (W, H * len(frames)))
