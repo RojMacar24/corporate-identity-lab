@@ -10,8 +10,8 @@ Two ways to run the lab:
 Needs Python 3.11 or newer.
 
 ```bash
-git clone https://github.com/RojMacar24/okta-jml-lab.git
-cd okta-jml-lab
+git clone https://github.com/RojMacar24/okta-identity-security.git
+cd okta-identity-security
 python -m venv .venv
 source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
 python tasks.py install
