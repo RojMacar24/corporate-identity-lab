@@ -1,6 +1,6 @@
 # Okta Identity Security Lab
 
-[![CI](https://github.com/RojMacar24/corporate-identity-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/RojMacar24/corporate-identity-lab/actions/workflows/ci.yml)
+[![CI](https://github.com/RojMacar24/okta-jml-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/RojMacar24/okta-jml-lab/actions/workflows/ci.yml)
 
 **An Okta lab that turns HR changes into joiner/mover/leaver actions, reviews who has risky access, and detects
 account-takeover patterns in the Okta System Log, with an offline demo that runs with zero credentials.**
@@ -130,8 +130,8 @@ The demo above, one screen at a time and in the same order. Click a step to open
 The offline demo needs only Python 3.11 or newer:
 
 ```bash
-git clone https://github.com/RojMacar24/corporate-identity-lab.git
-cd corporate-identity-lab
+git clone https://github.com/RojMacar24/okta-jml-lab.git
+cd okta-jml-lab
 python -m venv .venv
 source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
 python tasks.py install
